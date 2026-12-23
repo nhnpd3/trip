@@ -257,7 +257,7 @@
 
     <!-- 일자별 타임라인 & 저녁 선택지 섹션 -->
       <!-- 일자 필터 칩 -->
-      <div class="flex flex-nowrap gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0" id="dayFilterChips"><button onclick="setDayFilter('1')" aria-current="true" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-bold bg-navy-800 text-white border-navy-800">1일차 (7일)</button><button onclick="setDayFilter('2')" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-normal bg-white text-slate-600 border-slate-200 hover:bg-slate-50">2일차 (8일)</button><button onclick="setDayFilter('3')" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-normal bg-white text-slate-600 border-slate-200 hover:bg-slate-50">3일차 (9일)</button><button onclick="setDayFilter('4')" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-normal bg-white text-slate-600 border-slate-200 hover:bg-slate-50">4일차 (10일)</button><button onclick="setDayFilter('5')" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-normal bg-white text-slate-600 border-slate-200 hover:bg-slate-50">5일차 (11일)</button><button onclick="setDayFilter('6')" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-normal bg-white text-slate-600 border-slate-200 hover:bg-slate-50">6일차 (12일)</button><button onclick="setDayFilter('bag')" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-normal bg-white text-slate-600 border-slate-200 hover:bg-slate-50">준비물</button><button onclick="setDayFilter('ice')" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-normal bg-white text-slate-600 border-slate-200 hover:bg-slate-50">아이스크림</button><button onclick="setDayFilter('shop')" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-normal bg-white text-slate-600 border-slate-200 hover:bg-slate-50">쇼핑</button></div>
+      <div class="flex flex-nowrap gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0" id="dayFilterChips"><button onclick="setDayFilter('1')" aria-current="true" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-bold bg-navy-800 text-white border-navy-800">1일차 (7일)</button><button onclick="setDayFilter('2')" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-normal bg-white text-slate-600 border-slate-200 hover:bg-slate-50">2일차 (8일)</button><button onclick="setDayFilter('3')" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-normal bg-white text-slate-600 border-slate-200 hover:bg-slate-50">3일차 (9일)</button><button onclick="setDayFilter('4')" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-normal bg-white text-slate-600 border-slate-200 hover:bg-slate-50">4일차 (10일)</button><button onclick="setDayFilter('5')" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-normal bg-white text-slate-600 border-slate-200 hover:bg-slate-50">5일차 (11일)</button><button onclick="setDayFilter('6')" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-normal bg-white text-slate-600 border-slate-200 hover:bg-slate-50">6일차 (12일)</button><button onclick="setDayFilter('ice')" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-normal bg-white text-slate-600 border-slate-200 hover:bg-slate-50">아이스크림</button><button onclick="setDayFilter('shop')" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-normal bg-white text-slate-600 border-slate-200 hover:bg-slate-50">쇼핑</button><button onclick="setDayFilter('bag')" class="shrink-0 whitespace-nowrap px-4 py-2 rounded-full text-sm transition border font-normal bg-white text-slate-600 border-slate-200 hover:bg-slate-50">준비물</button></div>
 
     <section id="timelineSection" class="space-y-4">
       <!-- 일자별 카드 그리드 -->
@@ -756,72 +756,6 @@
 
 
     <!-- 여행 준비 체크리스트 섹션 -->
-    <section id="checklistSection" class="glass-card rounded-2xl border border-slate-200 p-5 sm:p-6">
-      <h2 class="text-xl font-bold text-slate-900 mb-4">준비물</h2>
-      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 0px 0 8px"><span>🛂 서류·결제</span><button type="button" class="bag-add" aria-label="서류·결제에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
-      <ul class="text-sm text-slate-800">
-        <li><label class="bag-item"><input type="checkbox"><span>여권</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>트래블카드</span></label></li>
-      </ul>
-      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>🔌 전자기기</span><button type="button" class="bag-add" aria-label="전자기기에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
-      <ul class="text-sm text-slate-800">
-        <li><label class="bag-item"><input type="checkbox"><span>이심</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>일본 어댑터</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>보조배터리</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>충전 케이블</span></label></li>
-      </ul>
-      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>🧤 방한복</span><button type="button" class="bag-add" aria-label="방한복에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
-      <ul class="text-sm text-slate-800">
-        <li><label class="bag-item"><input type="checkbox"><span>일상복</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>잠옷</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>속옷</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>양말</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>모자</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>장갑</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>부츠</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>내복</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>다리 방한 감싸개</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>핫팩</span></label></li>
-      </ul>
-      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>🧴 세면·화장</span><button type="button" class="bag-add" aria-label="세면·화장에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
-      <ul class="text-sm text-slate-800">
-        <li><label class="bag-item"><input type="checkbox"><span>세면도구</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>1회용 수건</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>면도기</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>화장도구</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>바디로션</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>머리끈, 머리집게</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>향수</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>썬크림</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>선글라스 (눈 반사)</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>마스크팩</span></label></li>
-      </ul>
-      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>💊 상비약·건강</span><button type="button" class="bag-add" aria-label="상비약·건강에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
-      <ul class="text-sm text-slate-800">
-        <li><label class="bag-item"><input type="checkbox"><span>남편 약</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>감기약, 해열제</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>체온계</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>마데카솔, 반창고</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>눈약</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>족집게, 손톱깎이</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>마스크</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>교정통</span></label></li>
-      </ul>
-      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>🎒 아이들</span><button type="button" class="bag-add" aria-label="아이들에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
-      <ul class="text-sm text-slate-800">
-        <li><label class="bag-item"><input type="checkbox"><span>패드 또는 노트북</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>이어폰</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>물통</span></label></li>
-      </ul>
-      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>🛍️ 그 밖에</span><button type="button" class="bag-add" aria-label="그 밖에에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
-      <ul class="text-sm text-slate-800">
-        <li><label class="bag-item"><input type="checkbox"><span>장바구니</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>텀블러</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>비닐봉투 (젖은 옷)</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>김치</span></label></li>
-      </ul>
-    </section>
-
     <!-- 아이스크림집 목록 -->
     <section id="iceSection" class="glass-card rounded-2xl border border-slate-200 p-5 sm:p-6">
       <h2 class="text-xl font-bold text-slate-900 mb-4">아이스크림</h2>
@@ -945,6 +879,72 @@
         <div class="ice-walk"><span>🧳</span><span>무거운 쇼핑은 마지막에</span></div>
         <div class="ice-walk"><span>❄️</span><span>눈 오는 날은 지하상가 폴타운과<br>다누키코지 아케이드로 이동<br>(길을 건널 때는 지상으로)</span></div>
       </div>
+    </section>
+
+    <section id="checklistSection" class="glass-card rounded-2xl border border-slate-200 p-5 sm:p-6">
+      <h2 class="text-xl font-bold text-slate-900 mb-4">준비물</h2>
+      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 0px 0 8px"><span>🛂 서류·결제</span><button type="button" class="bag-add" aria-label="서류·결제에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
+      <ul class="text-sm text-slate-800">
+        <li><label class="bag-item"><input type="checkbox"><span>여권</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>트래블카드</span></label></li>
+      </ul>
+      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>🔌 전자기기</span><button type="button" class="bag-add" aria-label="전자기기에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
+      <ul class="text-sm text-slate-800">
+        <li><label class="bag-item"><input type="checkbox"><span>이심</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>일본 어댑터</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>보조배터리</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>충전 케이블</span></label></li>
+      </ul>
+      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>🧤 방한복</span><button type="button" class="bag-add" aria-label="방한복에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
+      <ul class="text-sm text-slate-800">
+        <li><label class="bag-item"><input type="checkbox"><span>일상복</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>잠옷</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>속옷</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>양말</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>모자</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>장갑</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>부츠</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>내복</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>다리 방한 감싸개</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>핫팩</span></label></li>
+      </ul>
+      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>🧴 세면·화장</span><button type="button" class="bag-add" aria-label="세면·화장에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
+      <ul class="text-sm text-slate-800">
+        <li><label class="bag-item"><input type="checkbox"><span>세면도구</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>1회용 수건</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>면도기</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>화장도구</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>바디로션</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>머리끈, 머리집게</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>향수</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>썬크림</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>선글라스 (눈 반사)</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>마스크팩</span></label></li>
+      </ul>
+      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>💊 상비약·건강</span><button type="button" class="bag-add" aria-label="상비약·건강에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
+      <ul class="text-sm text-slate-800">
+        <li><label class="bag-item"><input type="checkbox"><span>남편 약</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>감기약, 해열제</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>체온계</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>마데카솔, 반창고</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>눈약</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>족집게, 손톱깎이</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>마스크</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>교정통</span></label></li>
+      </ul>
+      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>🎒 아이들</span><button type="button" class="bag-add" aria-label="아이들에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
+      <ul class="text-sm text-slate-800">
+        <li><label class="bag-item"><input type="checkbox"><span>패드 또는 노트북</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>이어폰</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>물통</span></label></li>
+      </ul>
+      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>🛍️ 그 밖에</span><button type="button" class="bag-add" aria-label="그 밖에에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
+      <ul class="text-sm text-slate-800">
+        <li><label class="bag-item"><input type="checkbox"><span>장바구니</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>텀블러</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>비닐봉투 (젖은 옷)</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>김치</span></label></li>
+      </ul>
     </section>
 
   </main>
@@ -1286,9 +1286,9 @@
       const container = document.getElementById('dayFilterChips');
       const chips = [
         ...tripData.map(d => ({ id: String(d.day), label: `${d.day}일차 (${d.date.split(' ')[0].split('/')[1]}일)` })),
-        { id: 'bag', label: '준비물' },
         { id: 'ice', label: '아이스크림' },
-        { id: 'shop', label: '쇼핑' }
+        { id: 'shop', label: '쇼핑' },
+        { id: 'bag', label: '준비물' }
       ];
       container.innerHTML = chips.map(c => {
         const active = state.dayFilter === c.id;
@@ -1298,7 +1298,7 @@
 
     // 칩마다 이동할 위치
     const chipTarget = id => document.getElementById({ bag: 'checklistSection', ice: 'iceSection', shop: 'shopSection' }[id] || 'day-' + id);
-    const chipIds = [...tripData.map(d => String(d.day)), 'bag', 'ice', 'shop'];
+    const chipIds = [...tripData.map(d => String(d.day)), 'ice', 'shop', 'bag'];
 
     // 칩 표시만 바꾸고, 그 칩이 메뉴 가운데로 오도록 옆으로 밀어줌
     function markChip(id) {
