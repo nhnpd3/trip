@@ -98,6 +98,15 @@
     .bag-item input:checked { background-image: url("data:image/svg+xml;base64,PHN2ZyBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIiBvdmVyZmxvdz0idmlzaWJsZSIgc3R5bGU9ImRpc3BsYXk6IGJsb2NrOyIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiB2aWV3Qm94PSIwIDAgMjAgMjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxnIGlkPSJDaGVjayI+CjxyZWN0IGlkPSJSZWN0YW5nbGUgMjU4NCIgeD0iMSIgeT0iMSIgd2lkdGg9IjE4IiBoZWlnaHQ9IjE4IiByeD0iMiIgZmlsbD0iI0ZDNjgzQiIvPgo8cGF0aCBpZD0iVmVjdG9yIDk5IiBkPSJNNiA4LjVMOS41IDEyTDE0LjUgNyIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2U9IndoaXRlIi8+CjwvZz4KPC9zdmc+Cg=="); }
     .bag-item input:focus-visible { outline: 2px solid #4992ff; outline-offset: 2px; }
     .bag-item input:checked + span { color: #b6c0cd; }
+    /* 준비물 직접 추가 */
+    .bag-head { display: flex; align-items: center; justify-content: space-between; }
+    .bag-add, .bag-del { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 8px; color: #94a3b8; }
+    .bag-add { background: rgba(0, 0, 0, .035); }
+    .bag-row { display: flex; align-items: center; justify-content: space-between; }
+    .bag-row .bag-item { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+    .bag-form { display: flex; gap: 8px; padding: 6px 0; }
+    .bag-form input { flex: 1; min-width: 0; height: 40px; padding: 0 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; }
+    .bag-form button { flex: none; height: 40px; padding: 0 14px; border-radius: 8px; background: #13294b; color: #fff; font-size: 14px; font-weight: 700; }
     /* 식당 메뉴·영업시간: 진하게, 굵기 500 */
     #timelineGrid .step .key-info { color: #1e293b !important; font-weight: 500 !important; }
     #dayFilterChips button { font-size: 14px !important; line-height: 20px !important; }
@@ -726,40 +735,45 @@
     <!-- 여행 준비 체크리스트 섹션 -->
     <section id="checklistSection" class="glass-card rounded-2xl border border-slate-200 p-5 sm:p-6">
       <h2 class="text-xl font-bold text-slate-900 mb-4">준비물</h2>
-      <h3 class="text-sm font-bold text-slate-900" style="margin: 0px 0 8px">🛂 서류·결제</h3>
+      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 0px 0 8px"><span>🛂 서류·결제</span><button type="button" class="bag-add" aria-label="서류·결제에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
       <ul class="text-sm text-slate-800">
         <li><label class="bag-item"><input type="checkbox"><span>여권</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>트래블카드</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>교통카드</span></label></li>
       </ul>
-      <h3 class="text-sm font-bold text-slate-900" style="margin: 24px 0 8px">🔌 전자기기</h3>
+      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>🔌 전자기기</span><button type="button" class="bag-add" aria-label="전자기기에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
       <ul class="text-sm text-slate-800">
         <li><label class="bag-item"><input type="checkbox"><span>이심</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>일본 어댑터</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>보조배터리</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>충전 케이블</span></label></li>
       </ul>
-      <h3 class="text-sm font-bold text-slate-900" style="margin: 24px 0 8px">🧤 방한복</h3>
+      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>🧤 방한복</span><button type="button" class="bag-add" aria-label="방한복에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
       <ul class="text-sm text-slate-800">
+        <li><label class="bag-item"><input type="checkbox"><span>일상복</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>잠옷</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>속옷</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>양말</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>모자</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>장갑</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>부츠</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>내복</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>다리 방한 감싸개</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>핫팩</span></label></li>
       </ul>
-      <h3 class="text-sm font-bold text-slate-900" style="margin: 24px 0 8px">🧴 세면·화장</h3>
+      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>🧴 세면·화장</span><button type="button" class="bag-add" aria-label="세면·화장에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
       <ul class="text-sm text-slate-800">
         <li><label class="bag-item"><input type="checkbox"><span>세면도구</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>화장도구</span></label></li>
+        <li><label class="bag-item"><input type="checkbox"><span>바디로션</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>머리끈, 머리집게</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>향수</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>썬크림</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>선글라스 (눈 반사)</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>마스크팩</span></label></li>
-        <li><label class="bag-item"><input type="checkbox"><span>잠옷</span></label></li>
       </ul>
-      <h3 class="text-sm font-bold text-slate-900" style="margin: 24px 0 8px">💊 상비약·건강</h3>
+      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>💊 상비약·건강</span><button type="button" class="bag-add" aria-label="상비약·건강에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
       <ul class="text-sm text-slate-800">
+        <li><label class="bag-item"><input type="checkbox"><span>남편 약</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>감기약, 해열제</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>체온계</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>마데카솔, 반창고</span></label></li>
@@ -768,14 +782,14 @@
         <li><label class="bag-item"><input type="checkbox"><span>마스크</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>교정통</span></label></li>
       </ul>
-      <h3 class="text-sm font-bold text-slate-900" style="margin: 24px 0 8px">🎒 아이들</h3>
+      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>🎒 아이들</span><button type="button" class="bag-add" aria-label="아이들에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
       <ul class="text-sm text-slate-800">
         <li><label class="bag-item"><input type="checkbox"><span>숙제</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>패드 또는 노트북</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>이어폰</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>물통</span></label></li>
       </ul>
-      <h3 class="text-sm font-bold text-slate-900" style="margin: 24px 0 8px">🛍️ 그 밖에</h3>
+      <h3 class="bag-head text-sm font-bold text-slate-900" style="margin: 24px 0 8px"><span>🛍️ 그 밖에</span><button type="button" class="bag-add" aria-label="그 밖에에 준비물 추가"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 2v10M2 7h10"></path></svg></button></h3>
       <ul class="text-sm text-slate-800">
         <li><label class="bag-item"><input type="checkbox"><span>장바구니</span></label></li>
         <li><label class="bag-item"><input type="checkbox"><span>텀블러</span></label></li>
@@ -1396,15 +1410,77 @@
 
     // 준비물 체크 상태를 이 기기에 저장하고, 다시 열 때 되살림
     const bagName = box => box.nextElementSibling.textContent;
+    // 직접 추가한 준비물: { 카테고리 이름: [준비물, ...] }
+    const bagHeads = () => [...document.querySelectorAll('#checklistSection .bag-head')];
+    const bagCat = head => head.querySelector('span').textContent;
+    function readBagExtra() {
+      try { return JSON.parse(localStorage.getItem('sapporo_bag_extra')) || {}; } catch (e) { return {}; }
+    }
+    function saveBagExtra(extra) {
+      try { localStorage.setItem('sapporo_bag_extra', JSON.stringify(extra)); return true; }
+      catch (e) { showToast('이 화면에서는 저장할 수 없어요. 사파리나 크롬에서 열어주세요.'); return false; }
+    }
+    function drawBagExtra() {
+      document.querySelectorAll('#checklistSection .bag-row').forEach(row => row.remove());
+      const extra = readBagExtra();
+      bagHeads().forEach(head => (extra[bagCat(head)] || []).forEach(name => {
+        const row = document.createElement('li');
+        row.className = 'bag-row';
+        row.innerHTML = '<label class="bag-item"><input type="checkbox" /><span></span></label><button type="button" class="bag-del"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8"/></svg></button>';
+        row.querySelector('span').textContent = name;
+        row.querySelector('.bag-del').setAttribute('aria-label', name + ' 삭제');
+        head.nextElementSibling.append(row);
+      }));
+    }
+    function closeBagForm() { document.querySelectorAll('#checklistSection .bag-form').forEach(form => form.remove()); }
+    function openBagForm(head) {
+      const wasOpen = head.nextElementSibling.nextElementSibling?.classList.contains('bag-form');
+      closeBagForm();
+      if (wasOpen) return;
+      const form = document.createElement('form');
+      form.className = 'bag-form';
+      form.innerHTML = '<input type="text" maxlength="40" placeholder="추가할 준비물" aria-label="추가할 준비물" autocomplete="off" /><button type="submit">추가</button>';
+      const input = form.querySelector('input');
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = input.value.trim();
+        if (!name) return;
+        if ([...document.querySelectorAll('#checklistSection .bag-item span')].some(x => x.textContent === name)) return showToast('이미 목록에 있어요.');
+        const extra = readBagExtra();
+        (extra[bagCat(head)] ||= []).push(name);
+        if (!saveBagExtra(extra)) return;
+        loadBag();
+        input.value = '';
+        input.focus();
+      });
+      head.nextElementSibling.after(form);
+      input.focus();
+    }
+    document.getElementById('checklistSection').addEventListener('click', e => {
+      const add = e.target.closest('.bag-add');
+      if (add) return openBagForm(add.closest('.bag-head'));
+      const del = e.target.closest('.bag-del');
+      if (!del) return;
+      const row = del.closest('.bag-row');
+      const name = row.querySelector('span').textContent;
+      if (!confirm(`'${name}'을(를) 목록에서 지울까요?`)) return;
+      const cat = bagCat(row.parentElement.previousElementSibling);
+      const extra = readBagExtra();
+      extra[cat] = (extra[cat] || []).filter(x => x !== name);
+      if (saveBagExtra(extra)) { row.remove(); saveBagDone(); }
+    });
+
     function loadBag() {
+      drawBagExtra();
       let done = [];
       try { done = JSON.parse(localStorage.getItem('sapporo_bag')) || []; } catch (e) {}
-      document.querySelectorAll('.bag-item input').forEach(box => { box.checked = done.includes(bagName(box)); });
+      document.querySelectorAll('#checklistSection .bag-item input').forEach(box => { box.checked = done.includes(bagName(box)); });
     }
-    document.getElementById('checklistSection').addEventListener('change', () => {
-      const done = [...document.querySelectorAll('.bag-item input:checked')].map(bagName);
+    function saveBagDone() {
+      const done = [...document.querySelectorAll('#checklistSection .bag-item input:checked')].map(bagName);
       try { localStorage.setItem('sapporo_bag', JSON.stringify(done)); } catch (e) {}
-    });
+    }
+    document.getElementById('checklistSection').addEventListener('change', e => { if (e.target.type === 'checkbox') saveBagDone(); });
 
     function renderAll() {
       loadBag();
