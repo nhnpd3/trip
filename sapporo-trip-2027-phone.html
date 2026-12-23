@@ -13,7 +13,12 @@
       font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
       background-color: #f4f7fb;
       color: #0f172a;
+      /* 컴퓨터에서도 아이폰처럼 글자가 가늘게 보이게 */
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
     }
+    /* 시간(10:20)이 줄 끝에서 갈라지지 않게 */
+    .nb { white-space: nowrap; }
     /* 자간 0: 페이지 전체 글자 간격을 기본값으로 고정 */
     body, body * {
       letter-spacing: 0 !important;
@@ -63,7 +68,7 @@
       .text-\[15px\] { font-size: 17px !important; line-height: 1.4 !important; }
       .text-base      { font-size: 18px !important; line-height: 1.4 !important; }
       .text-xl        { font-size: 22px !important; line-height: 1.35 !important; }
-      .text-2xl       { font-size: 28px !important; line-height: 1.3 !important; }
+      .text-2xl       { font-size: 24px !important; line-height: 1.3 !important; }
       /* 일정 내용은 한 단계 더 작게 */
       #timelineGrid .step .text-\[15px\] { font-size: 15px !important; }
       #timelineGrid .step .text-sm { font-size: 14px !important; }
@@ -124,10 +129,13 @@
     #mobilePreview .mp-bar { width: 393px; margin: 0 auto 10px; display: flex; justify-content: space-between; align-items: center; color: #fff; font-size: 14px; }
     #mobilePreview .mp-bar button { padding: 6px 12px; border-radius: 8px; background: #fff; color: #0f172a; font-weight: 700; }
     #mobilePreview .mp-phone { box-sizing: content-box; width: 393px; height: 852px; margin: 0 auto; border: 10px solid #0f172a; border-radius: 65px; overflow: hidden; background: #fff; }
-    /* 위쪽 59px: 시계·다이내믹 아일랜드 자리, 나머지 793px: 페이지 */
-    #mobilePreview .mp-status { position: relative; height: 59px; padding: 0 36px; display: flex; justify-content: space-between; align-items: center; background: var(--head, #3f7de0); color: #fff; font-size: 16px; font-weight: 600; }
+    /* 위쪽 59px: 시계·다이내믹 아일랜드 자리, 주소창 54px, 페이지 670px, 아래 메뉴 69px */
+    #mobilePreview .mp-status { position: relative; height: 59px; padding: 0 36px; display: flex; justify-content: space-between; align-items: center; background: #fff; color: #000; font-size: 16px; font-weight: 600; }
+    #mobilePreview .mp-addr { height: 54px; display: flex; align-items: center; justify-content: center; background: #fff; }
+    #mobilePreview .mp-addr span { width: 279px; height: 45px; display: flex; align-items: center; justify-content: center; border-radius: 23px; background: #e8e9ed; color: #0f172a; font-size: 16px; }
+    #mobilePreview .mp-tool { height: 69px; display: flex; align-items: flex-start; justify-content: space-around; padding: 12px 20px 0; background: #e6e8ea; color: #64748b; font-size: 20px; line-height: 1; }
     #mobilePreview .mp-status i { position: absolute; top: 11px; left: 50%; width: 126px; height: 37px; margin-left: -63px; border-radius: 20px; background: #000; }
-    #mobilePreview iframe { display: block; width: 393px; height: 793px; border: 0; }
+    #mobilePreview iframe { display: block; width: 393px; height: 670px; border: 0; }
     /* 미리보기 안에서는 버튼과 스크롤바를 숨김 */
     .in-preview #mobilePreviewBtn { display: none; }
     .in-preview ::-webkit-scrollbar, .in-preview::-webkit-scrollbar { display: none; }
@@ -157,14 +165,14 @@
             <div>
               <div class="leading-snug">
                 <div class="text-base font-semibold text-yellow-300"><span class="inline-block text-[11px] mr-2 align-middle">✈️</span>1월 7일(목)</div>
-                <div class="text-sm font-normal text-white mt-2"><span class="text-yellow-300">07:40</span> 인천 T1 → 10:20 신치토세</div>
+                <div class="text-sm font-normal text-white mt-2"><span class="nb"><span class="text-yellow-300">07:40</span> 인천 T1 →</span><br><span class="nb">10:20 신치토세</span></div>
                 <div class="text-xs font-normal text-slate-300 mt-2">이스타 ZE621</div>
               </div>
             </div>
             <div>
               <div class="leading-snug">
                 <div class="text-base font-semibold text-yellow-300"><span class="inline-block text-[11px] mr-2 align-middle">✈️</span>1월 12일(화)</div>
-                <div class="text-sm font-normal text-white mt-2"><span class="text-yellow-300">18:00</span> 신치토세 → 21:55 인천 T2</div>
+                <div class="text-sm font-normal text-white mt-2"><span class="nb"><span class="text-yellow-300">18:00</span> 신치토세 →</span><br><span class="nb">21:55 인천 T2</span></div>
                 <div class="text-xs font-normal text-slate-300 mt-2">진에어 LJ208</div>
               </div>
             </div>
@@ -174,14 +182,14 @@
             <div class="text-sm font-normal text-white mt-2">주오구 미나미 2조니시</div>
             <div class="mt-2 space-y-1 text-xs font-normal text-slate-300">
               <div class="leading-snug">〒060-0062 北海道札幌市中央区南2条西5丁目29-2</div>
-              <div class="leading-snug">☎ 011-252-7042</div>
+              <div class="leading-snug">☎️ 011-252-7042</div>
             </div>
             <div class="mt-4">
               <div class="flex items-center justify-between gap-2 text-base font-semibold text-yellow-300 leading-snug"><span><span class="inline-block text-[11px] mr-2 align-middle">🏡</span>미소노 아파트</span><button type="button" onclick="copyText(this.dataset.copy, '미소노 아파트 주소')" data-copy="〒062-0009 北海道札幌市豊平区美園9条7丁目4-17" title="미소노 아파트 주소 복사" aria-label="미소노 아파트 주소 복사" class="copy-ico" style="margin: -4px 0"></button></div>
               <div class="text-sm font-normal text-white mt-2">도요히라구 미소노 9조 · 츠키사무 공원 인근</div>
               <div class="mt-2 space-y-1 text-xs font-normal text-slate-300">
                 <div class="leading-snug">〒062-0009 北海道札幌市豊平区美園9条7丁目4-17</div>
-                <div class="leading-snug" style="word-break: keep-all !important">🚇 도호선 미소노역(美園) 3번 출구 (엘리베이터 있음) → 도보</div>
+                <div class="leading-snug" style="word-break: keep-all !important">🚇 도호선 미소노역(美園) 3번 출구 (엘리베이터 있음)<br>→ 도보</div>
               </div>
             </div>
           </div>
@@ -213,9 +221,9 @@
               <div>
                 
                   <div class="step" style="padding: 0px 0 16px;">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900">03:00 동천역 출발 → 인천공항</div></div>
+                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900"><span class="nb">03:00</span> 동천역 출발 → 인천공항</div></div>
                       
-                      <div class="text-xs text-slate-500 mt-2">차로 약 1시간 →<br>04:00 T1 3층에 가족 내려주기 →<br>혼자 T2 장기주차장으로 약 20분, 04:30쯤 주차 →<br><span style="text-decoration: underline; text-underline-offset: 3px">공항 02번 셔틀</span>로 05:00쯤 T2 터미널 →<br>3층 7번 게이트 앞에서 <span style="text-decoration: underline; text-underline-offset: 3px">공항 03번 셔틀</span> 약 17분 →<br>05:35쯤 T1에서 가족과 만나기 · 늦어도 03:30에는 출발</div>
+                      <div class="text-xs text-slate-500 mt-2">차로 약 1시간 →<br><span class="nb">04:00</span> T1 3층에 가족 내려주기 →<br>혼자 T2 장기주차장으로 약 20분, <span class="nb">04:30</span>쯤 주차 →<br><span style="text-decoration: underline; text-underline-offset: 3px">공항 02번 셔틀</span>로 <span class="nb">05:00</span>쯤 T2 터미널 →<br>3층 7번 게이트 앞에서 <span style="text-decoration: underline; text-underline-offset: 3px">공항 03번 셔틀</span> 약 17분 →<br><span class="nb">05:35</span>쯤 T1에서 가족과 만나기 · 늦어도 <span class="nb">03:30</span>에는 출발</div>
                       
                       
                       
@@ -242,7 +250,7 @@
                   <div class="step" style="padding: 16px 0 16px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
                       <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span class="font-normal text-slate-900">스텔라 플레이스 6층</span>&nbsp;<span style="font-size: 0.9em; margin-right: 4px">🍜</span>잇푸도</div><button type="button" onclick="copyText('一風堂KAY 札幌ステラプレイス店', '장소 이름')" class="copy-ico" title="복사" aria-label="스텔라 플레이스 6층 잇푸도 복사" style="margin: -4px 0"></button></div>
                       
-                      <div class="text-xs text-slate-500 mt-2">식당가 11:00~23:00</div>
+                      <div class="text-xs text-slate-500 mt-2">식당가 <span class="nb">11:00~23:00</span></div>
                       <div class="text-xs text-slate-500 mt-1" style="word-break: keep-all">🚶 삿포로역과 바로 연결 (숙소에서는 오도리역 → 지하철 한 정거장)</div>
                       
                       
@@ -251,7 +259,7 @@
                   <div class="step" style="padding: 16px 0 16px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
                       <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span class="font-normal text-slate-900">스텔라 플레이스 2층</span>&nbsp;<span style="font-size: 0.9em; margin-right: 4px">🍨</span>글라시엘 파르페</div><button type="button" onclick="copyText('GLACIEL 札幌ステラプレイス店', '장소 이름')" class="copy-ico" title="복사" aria-label="스텔라 플레이스 2층 글라시엘 파르페 복사" style="margin: -4px 0"></button></div>
                       
-                      <div class="text-xs text-slate-500 mt-2">쇼핑몰 10:00~21:00</div>
+                      <div class="text-xs text-slate-500 mt-2">쇼핑몰 <span class="nb">10:00~21:00</span></div>
                       <div class="text-xs text-slate-500 mt-1" style="word-break: keep-all">🚶 잇푸도에서 같은 건물 2층으로</div>
                       
                       
@@ -280,7 +288,7 @@
                   <div class="flex items-center justify-between" style="gap: 12px">
                     <div>
                       <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">🍳</span>츠키시마 몬자 쿠우야 스스키노</div>
-                      <div class="text-[11px] text-slate-500 mt-1">11:00~24:00 · 몬자야끼/오코노미야끼</div>
+                      <div class="text-[11px] text-slate-500 mt-1"><span class="nb">11:00~24:00</span> · 몬자야끼/오코노미야끼</div>
                       <div class="text-[11px] text-slate-500 mt-1" style="word-break: keep-all">🚶 도보 약 7분 · 스스키노 교차로 앞 COCONO SUSUKINO 4층</div>
                     </div>
                     <span class="copy-tag copy-ico" role="img" aria-label="가게 이름 복사"></span>
@@ -297,7 +305,7 @@
                   <div class="flex items-center justify-between" style="gap: 12px">
                     <div>
                       <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">🥩</span>철판 함바그 요시다야</div>
-                      <div class="text-[11px] text-slate-500 mt-1">직접 구워 먹는 함바그 · 11:00~22:30</div>
+                      <div class="text-[11px] text-slate-500 mt-1">직접 구워 먹는 함바그 · <span class="nb">11:00~22:30</span></div>
                       <div class="text-[11px] text-slate-500 mt-1" style="word-break: keep-all">🚶 도보 약 2분 · 다누키코지 상점가 5초메 건너편 건물 1층</div>
                     </div>
                     <span class="copy-tag copy-ico" role="img" aria-label="가게 이름 복사"></span>
@@ -343,7 +351,7 @@
                   <div class="flex items-center justify-between" style="gap: 12px">
                     <div>
                       <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">☕</span>바리스타트 커피</div>
-                      <div class="text-[11px] text-slate-500 mt-1">건물 2층 · 라떼가 맛있음 · 10:00~18:00</div>
+                      <div class="text-[11px] text-slate-500 mt-1">건물 2층 · 라떼가 맛있음 · <span class="nb">10:00~18:00</span></div>
                       <div class="text-[11px] text-slate-500 mt-1" style="word-break: keep-all">🚶 도보 약 2분 · 다누키코지 상점가 5초메 건너편</div>
                     </div>
                     <span class="copy-tag copy-ico" role="img" aria-label="가게 이름 복사"></span>
@@ -360,7 +368,7 @@
                   <div class="flex items-center justify-between" style="gap: 12px">
                     <div>
                       <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">⭐</span>시하치 카이센동</div>
-                      <div class="text-[11px] text-slate-500 mt-1">해산물 덮밥 · 10:00~23:00 (주문 마감 22:00)</div>
+                      <div class="text-[11px] text-slate-500 mt-1">해산물 덮밥 · <span class="nb">10:00~23:00</span> (주문 마감 <span class="nb">22:00</span>)</div>
                       <div class="text-[11px] text-slate-500 mt-1" style="word-break: keep-all">🚶 도보 약 7분 · 다누키코지 상점가를 따라 동쪽으로 2초메까지, COMICHI 건물 안</div>
                     </div>
                     <span class="copy-tag copy-ico" role="img" aria-label="가게 이름 복사"></span>
@@ -426,7 +434,7 @@
                   <div class="flex items-center justify-between" style="gap: 12px">
                     <div>
                       <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">🍕</span>SAVOY EZO</div>
-                      <div class="text-[11px] text-slate-500 mt-1">11:30~14:30 / 17:30~22:00</div>
+                      <div class="text-[11px] text-slate-500 mt-1"><span class="nb">11:30~14:30</span> / <span class="nb">17:30~22:00</span></div>
                       <div class="text-[11px] text-slate-500 mt-1" style="word-break: keep-all">🚶 도보 약 16분 · 오도리공원을 지나 북3조 서2초메, 건물 지하 1층</div>
                     </div>
                     <span class="copy-tag copy-ico" role="img" aria-label="가게 이름 복사"></span>
@@ -443,7 +451,7 @@
                   <div class="flex items-center justify-between" style="gap: 12px">
                     <div>
                       <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">🍛</span>스프카레 가라쿠 삿포로 본점</div>
-                      <div class="text-[11px] text-slate-500 mt-1">삿포로 대표 수프카레 · 17:00~21:00 (주문 마감 20:30)</div>
+                      <div class="text-[11px] text-slate-500 mt-1">삿포로 대표 수프카레 · <span class="nb">17:00~21:00</span> (주문 마감 <span class="nb">20:30</span>)</div>
                       <div class="text-[11px] text-slate-500 mt-1" style="word-break: keep-all">🚶 도보 약 12분 · 다누키코지 동쪽 끝에서 강을 건너 남3조 동2초메, 지하 1층</div>
                     </div>
                     <span class="copy-tag copy-ico" role="img" aria-label="가게 이름 복사"></span>
@@ -460,7 +468,7 @@
                   <div class="flex items-center justify-between" style="gap: 12px">
                     <div>
                       <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">🍛</span>삿포로 수프카레 바 단</div>
-                      <div class="text-[11px] text-slate-500 mt-1">수프카레 · 17:00~23:00 (주문 마감 22:30)</div>
+                      <div class="text-[11px] text-slate-500 mt-1">수프카레 · <span class="nb">17:00~23:00</span> (주문 마감 <span class="nb">22:30</span>)</div>
                       <div class="text-[11px] text-slate-500 mt-1" style="word-break: keep-all">🚶 도보 약 10분 · 스스키노역을 지나 남쪽으로 남6조 서4초메, 건물 2층</div>
                     </div>
                     <span class="copy-tag copy-ico" role="img" aria-label="가게 이름 복사"></span>
@@ -479,7 +487,7 @@
                   <div class="step" style="padding: 16px 0 16px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
                       <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🍨</span>파르페 커피 술 사토</div><button type="button" onclick="copyText('パフェ、珈琲、酒、佐藤 本店', '장소 이름')" class="copy-ico" title="복사" aria-label="파르페 커피 술 사토 복사" style="margin: -4px 0"></button></div>
                       
-                      <div class="text-xs text-slate-500 mt-2">13:00~25:00 (금요일)</div>
+                      <div class="text-xs text-slate-500 mt-2"><span class="nb">13:00~25:00</span> (금요일)</div>
                       <div class="text-xs text-slate-500 mt-1" style="word-break: keep-all">🚶 도보 약 8분 · 오도리역 36번 출구 바로 앞 (남1조 서2초메)</div>
                       
                       
@@ -487,7 +495,7 @@
                 
                   <div class="step" style="padding: 16px 0 16px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
                       <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900">모이와 산 야경</div><button type="button" onclick="copyText('もいわ山ロープウェイ 山麓駅', '장소 이름')" class="copy-ico" title="복사" aria-label="모이와 산 야경 복사" style="margin: -4px 0"></button></div>
-                      <div class="text-sm text-slate-700" style="margin-top: 8px"><span style="text-decoration: underline; text-underline-offset: 3px">노면전차</span> (市電)<span style="display: block; height: 6px"></span>로프웨이 산로쿠역(山麓駅) 도착</div><div class="text-sm text-slate-700" style="margin-top: 16px"><span class="font-semibold text-slate-900">🎫 티켓 구매</span><span style="display: block; height: 6px"></span>산로쿠역 엘리베이터로 4층 매표소<br>로프웨이 + 미니 케이블카 왕복권<br>어른 2,100엔 · 초등학생 이하 1,050엔<br>우리 가족 4명 7,350엔 (중2는 어른 요금)<br>신용카드, 전자결제 가능</div><div class="text-sm text-slate-700" style="margin-top: 16px"><span class="font-semibold text-slate-900">🚠 올라가기</span><span style="display: block; height: 6px"></span>로프웨이 약 5분 →<br>중턱역에서 미니 케이블카로 갈아타기 →<br>정상 전망대</div><div class="text-sm text-slate-700" style="margin-top: 16px"><span class="font-semibold text-slate-900">🕐 영업시간 (12~3월)</span><span style="display: block; height: 6px"></span>11:00~22:00 (15분 간격)<br>올라가는 막차 21:30 · 티켓은 21:25까지</div><div class="text-sm text-slate-700" style="margin-top: 16px"><span class="font-semibold text-slate-900">💡 알아두기</span><span style="display: block; height: 6px"></span>왕복 1시간 정도, 붐비면 2시간 이상<br>날씨가 나쁘면 운행을 쉬니 출발 전 확인</div>
+                      <div class="text-sm text-slate-700" style="margin-top: 8px"><span style="text-decoration: underline; text-underline-offset: 3px">노면전차</span> (市電)<span style="display: block; height: 6px"></span>로프웨이 산로쿠역(山麓駅) 도착</div><div class="text-sm text-slate-700" style="margin-top: 16px"><span class="font-semibold text-slate-900">🎫 티켓 구매</span><span style="display: block; height: 6px"></span>산로쿠역 엘리베이터로 4층 매표소<br>로프웨이 + 미니 케이블카 왕복권<br>어른 2,100엔 · 초등학생 이하 1,050엔<br>우리 가족 4명 7,350엔 (중2는 어른 요금)<br>신용카드, 전자결제 가능</div><div class="text-sm text-slate-700" style="margin-top: 16px"><span class="font-semibold text-slate-900">🚠 올라가기</span><span style="display: block; height: 6px"></span>로프웨이 약 5분 →<br>중턱역에서 미니 케이블카로 갈아타기 →<br>정상 전망대</div><div class="text-sm text-slate-700" style="margin-top: 16px"><span class="font-semibold text-slate-900">🕐 영업시간 (12~3월)</span><span style="display: block; height: 6px"></span><span class="nb">11:00~22:00</span> (15분 간격)<br>올라가는 막차 <span class="nb">21:30</span> · 티켓은 <span class="nb">21:25</span>까지</div><div class="text-sm text-slate-700" style="margin-top: 16px"><span class="font-semibold text-slate-900">💡 알아두기</span><span style="display: block; height: 6px"></span>왕복 1시간 정도, 붐비면 2시간 이상<br>날씨가 나쁘면 운행을 쉬니 출발 전 확인</div>
                       
                       
                       
@@ -525,7 +533,7 @@
                   <div class="step" style="padding: 0px 0 16px;">
                       <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🍜</span>삿포로라멘 겐텐 소노2</div><button type="button" onclick="copyText('札幌ラーメン原ゝその2', '장소 이름')" class="copy-ico" title="복사" aria-label="삿포로라멘 겐텐 소노2 복사" style="margin: -4px 0"></button></div>
                       
-                      <div class="text-xs text-slate-500 mt-2">07:30~15:00 / 17:00~22:00</div>
+                      <div class="text-xs text-slate-500 mt-2"><span class="nb">07:30~15:00</span> / <span class="nb">17:00~22:00</span></div>
                       <div class="text-xs text-slate-500 mt-1" style="word-break: keep-all">🚶 도보 약 5분 · 다누키코지 상점가 동쪽 3초메, 니조코마치 건물</div>
                       
       <div class="photo-strip" tabindex="0" aria-label="삿포로라멘 겐텐 소노2 사진, 옆으로 밀어서 보기">
@@ -555,7 +563,7 @@
                   <div class="step" style="padding: 16px 0 0px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
                       <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🍜</span>멘야 사이미</div><button type="button" onclick="copyText('麺屋 彩未', '장소 이름')" class="copy-ico" title="복사" aria-label="멘야 사이미 복사" style="margin: -4px 0"></button></div>
                       
-                      <div class="text-xs text-slate-500 mt-2">저녁 17:00~19:30 · 미소라멘</div>
+                      <div class="text-xs text-slate-500 mt-2">저녁 <span class="nb">17:00~19:30</span> · 미소라멘</div>
                       <div class="text-xs text-slate-500 mt-1" style="word-break: keep-all">🚶 숙소에서 도보 약 5분 · 미소노역 1번 출구에서 4분</div>
                       
       <div class="photo-strip" tabindex="0" aria-label="멘야 사이미 사진, 옆으로 밀어서 보기">
@@ -583,7 +591,7 @@
                   <div class="step" style="padding: 0px 0 16px;">
                       <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🥐</span>&amp;PAN MARKET and BAKERY</div><button type="button" onclick="copyText('&amp;PAN MARKET and BAKERY', '장소 이름')" class="copy-ico" title="복사" aria-label="&amp;PAN MARKET and BAKERY 복사" style="margin: -4px 0"></button></div>
                       
-                      <div class="text-xs text-slate-500 mt-2">아침 메뉴 9:00~11:00 (주문 마감 10:50) · 빵은 10:00부터</div>
+                      <div class="text-xs text-slate-500 mt-2">아침 메뉴 <span class="nb">9:00~11:00</span> (주문 마감 <span class="nb">10:50</span>) · 빵은 <span class="nb">10:00</span>부터</div>
                       <div class="text-xs text-slate-500 mt-1" style="word-break: keep-all">🚶 숙소에서 도보 약 10분 · 츠키사무니시 4조 5초메, 건물 1층</div>
                       
       <div class="photo-strip" tabindex="0" aria-label="&amp;PAN MARKET and BAKERY 사진, 옆으로 밀어서 보기">
@@ -629,7 +637,7 @@
                   <div class="step" style="padding: 0px 0 16px;">
                       <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🍰</span>L’arlequin by CAPSULE MONSTER</div><button type="button" onclick="copyText('L’arlequin by CAPSULE MONSTER 札幌', '장소 이름')" class="copy-ico" title="복사" aria-label="L’arlequin by CAPSULE MONSTER 복사" style="margin: -4px 0"></button></div>
                       
-                      <div class="text-xs text-slate-500 mt-2">11:00~19:00 (주문 마감 18:00) · 목·금 휴무</div>
+                      <div class="text-xs text-slate-500 mt-2"><span class="nb">11:00~19:00</span> (주문 마감 <span class="nb">18:00</span>) · 목·금 휴무</div>
                       <div class="text-xs text-slate-500 mt-1" style="word-break: keep-all">🚶 미소노 숙소에서 도보 약 8분</div>
                       
       <div class="photo-strip" tabindex="0" aria-label="L’arlequin by CAPSULE MONSTER 사진, 옆으로 밀어서 보기">
@@ -664,7 +672,7 @@
               <div>
                 
                   <div class="step" style="padding: 0px 0 16px;">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900">10:30 숙소 출발 → 스스키노</div><button type="button" onclick="copyText('豊水すすきの駅', '장소 이름')" class="copy-ico" title="복사" aria-label="10:30 숙소 출발 → 스스키노 복사" style="margin: -4px 0"></button></div>
+                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900"><span class="nb">10:30</span> 숙소 출발 → 스스키노</div><button type="button" onclick="copyText('豊水すすきの駅', '장소 이름')" class="copy-ico" title="복사" aria-label="10:30 숙소 출발 → 스스키노 복사" style="margin: -4px 0"></button></div>
                       
                       <div class="text-xs text-slate-500 mt-2">미소노역까지 도보 약 7분 →<br><span style="text-decoration: underline; text-underline-offset: 3px">도호선</span> 사카에마치(栄町) 방면 3정거장 →<br>호스이스스키노역(豊水すすきの) 하차 →<br>가게까지 도보 약 3분</div>
                       
@@ -675,7 +683,7 @@
                   <div class="step" style="padding: 16px 0 16px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
                       <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🐷</span>돈카츠 아오키 스스키노점</div><button type="button" onclick="copyText('とんかつ檍 札幌すすきの店', '장소 이름')" class="copy-ico" title="복사" aria-label="돈카츠 아오키 스스키노점 복사" style="margin: -4px 0"></button></div>
                       
-                      <div class="text-xs text-slate-500 mt-2">점심 11:00~15:00 · 두툼한 돈가스</div>
+                      <div class="text-xs text-slate-500 mt-2">점심 <span class="nb">11:00~15:00</span> · 두툼한 돈가스</div>
                       <div class="text-xs text-slate-500 mt-1" style="word-break: keep-all">🚶 미소노 숙소에서 지하철로 약 25분</div>
                       
       <div class="photo-strip" tabindex="0" aria-label="돈카츠 아오키 스스키노점 사진, 옆으로 밀어서 보기">
@@ -685,9 +693,9 @@
                   </div>
                 
                   <div class="step" style="padding: 16px 0 0px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900">12:00 스스키노 출발 → 신치토세 공항</div><button type="button" onclick="copyText('新千歳空港 国際線ターミナル', '장소 이름')" class="copy-ico" title="복사" aria-label="12:00 스스키노 출발 → 신치토세 공항 복사" style="margin: -4px 0"></button></div>
+                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900"><span class="nb">12:00</span> 스스키노 출발 → 신치토세 공항</div><button type="button" onclick="copyText('新千歳空港 国際線ターミナル', '장소 이름')" class="copy-ico" title="복사" aria-label="12:00 스스키노 출발 → 신치토세 공항 복사" style="margin: -4px 0"></button></div>
                       
-                      <div class="text-xs text-slate-500 mt-2">호스이스스키노역에서 <span style="text-decoration: underline; text-underline-offset: 3px">도호선</span> 2정거장 →<br>삿포로역에서 <span style="text-decoration: underline; text-underline-offset: 3px">JR 쾌속 에어포트</span> 약 40분 →<br>13:30쯤 국제선 도착 (모두 약 1시간 30분) · 늦어도 14:00에는 스스키노에서 출발</div>
+                      <div class="text-xs text-slate-500 mt-2">호스이스스키노역에서 <span style="text-decoration: underline; text-underline-offset: 3px">도호선</span> 2정거장 →<br>삿포로역에서 <span style="text-decoration: underline; text-underline-offset: 3px">JR 쾌속 에어포트</span> 약 40분 →<br><span class="nb">13:30</span>쯤 국제선 도착 (모두 약 1시간 30분) · 늦어도 <span class="nb">14:00</span>에는 스스키노에서 출발</div>
                       
                       
                       
@@ -744,7 +752,9 @@
     </div>
     <div class="mp-phone">
       <div class="mp-status"><span>9:41</span><i></i><span>100%</span></div>
+      <div class="mp-addr"><span>nhnpd3.github.io</span></div>
       <div class="mp-screen"></div>
+      <div class="mp-tool" aria-hidden="true"><span>←</span><span>→</span><span>＋</span><span>▢</span><span>✦</span></div>
     </div>
   </div>
 
@@ -1114,6 +1124,23 @@
     }
 
     // 일자별 타임라인 카드 렌더링
+    // 아이폰에서 "10:20"이 "10:" / "20"으로 갈라지지 않게 시간을 한 덩어리로 묶음
+    function keepTimes(root) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) if (/\d:\d\d/.test(walker.currentNode.data)) nodes.push(walker.currentNode);
+      nodes.forEach(node => {
+        const parts = node.data.split(/(\d{1,2}:\d{2}(?:~\d{1,2}:\d{2})?)/);
+        node.replaceWith(...parts.filter(Boolean).map(t => {
+          if (!/^\d{1,2}:\d{2}/.test(t)) return t;
+          const span = document.createElement('span');
+          span.className = 'nb';
+          span.textContent = t;
+          return span;
+        }));
+      });
+    }
+
     function renderTimeline() {
       const grid = document.getElementById('timelineGrid');
       const list = state.dayFilter === 'all' ? tripData : tripData.filter(d => String(d.day) === state.dayFilter);
@@ -1170,6 +1197,7 @@
           </article>
         `;
       }).join('');
+      keepTimes(grid);
     }
 
 
