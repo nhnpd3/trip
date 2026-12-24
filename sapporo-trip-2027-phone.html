@@ -111,12 +111,31 @@
     .ice-near > span:last-child > span + span { margin-top: 8px; }
     .ice-link { text-decoration: underline; text-underline-offset: 3px; }
     .shop-route { margin-top: 24px; padding: 14px 16px; border-radius: 12px; background: #f1f5f9; font-size: 15px; line-height: 1.45; color: #475569; word-break: keep-all; }
-    .shop-route h3, .shop-tip { font-size: 17px; line-height: 24px; font-weight: 700; color: #0f172a; }
+    .shop-route h3 { font-size: 17px; line-height: 24px; font-weight: 700; color: #0f172a; }
     .shop-route h3 { margin-bottom: 4px; }
+    .shop-route h3 .map-link { display: flex; justify-content: space-between; gap: 12px; }
+    .shop-route h3 .map-link span:first-child { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
     .shop-route + .ice-row { border-top: 0; }
-    .shop-tip { margin-bottom: 8px; }
     .shop-no { display: inline-flex; align-items: center; justify-content: center; width: 17px; height: 17px; margin-right: 2px; border: 1.2px solid currentColor; border-radius: 50%; font-size: 11px; line-height: 1; font-weight: 600; vertical-align: 1.5px; }
     .ice-walk .shop-no { width: 15px; height: 15px; margin: 0 1px; border-width: 1px; font-size: 10px; font-weight: 500; }
+    .shop-tipbox { display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; font-size: 15px; line-height: 1.45; color: #475569; word-break: keep-all; }
+    .shop-tipbox .shop-no { width: 15px; height: 15px; margin: 0 1px; border-width: 1px; font-size: 10px; font-weight: 500; }
+    .tip-tag { flex: none; margin-top: 2px; padding: 0 6px; border-radius: 5px; background: #fef3c7; color: #b45309; font-size: 11px; line-height: 18px; font-weight: 700; }
+    /* 쇼핑 코스 중간의 아이스크림집 버튼 */
+    .ice-stop { display: flex; align-items: center; gap: 12px; margin-top: 16px; padding: 12px 16px; border: 1.5px solid #f9a8d4; border-radius: 12px; background: #fdf2f8; }
+    .ice-stop-ico { font-size: 24px; line-height: 1; }
+    .ice-stop b { display: block; font-size: 17px; line-height: 24px; font-weight: 700; color: #db2777; }
+    .ice-stop small { display: block; font-size: 14px; line-height: 20px; color: #6b5563; word-break: keep-all; }
+    .ice-stop + .ice-stop { margin-top: 8px; }
+    /* 저녁 식당 버튼: 파란색 */
+    .food-stop { border-color: #93c5fd; background: #eff6ff; }
+    .ice-stop-go { margin-left: auto; font-size: 22px; line-height: 1; color: #db2777; }
+    .food-stop b, .food-stop .ice-stop-go { color: #2f7bf0; }
+    .food-stop small { color: #475569; }
+    .shop-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: 14px 17px; border-radius: 12px; background: #f3effe; color: #7c3aed; font-size: 17px; line-height: 24px; font-weight: 700; text-align: left; }
+    .shop-btn:active { opacity: 0.6; }
+    /* 쇼핑 장소 이름: 보라색 (식당은 파란색) */
+    .shop-name, #shopSection .ice-head { color: #8b5cf6; }
     .map-link { color: inherit; text-decoration: none; }
     .map-link:active { opacity: 0.5; }
     .dinner-opt [role="button"] { cursor: pointer; }
@@ -232,14 +251,14 @@
             </div>
           </div>
           <div class="bg-white/10 rounded-2xl p-7">
-            <div class="flex items-center justify-between gap-2 text-base font-semibold text-yellow-300 leading-snug"><span><span class="inline-block text-[11px] mr-2 align-middle">🏨</span>41PIECES SAPPORO</span><button type="button" onclick="copyText(this.dataset.copy, '41PIECES SAPPORO 주소')" data-copy="〒060-0062 北海道札幌市中央区南2条西5丁目29-2" title="41PIECES SAPPORO 주소 복사" aria-label="41PIECES SAPPORO 주소 복사" class="copy-ico" style="margin: -4px 0"></button></div>
+            <div class="flex items-center justify-between gap-2 text-base font-semibold text-yellow-300 leading-snug"><span><span class="inline-block text-[11px] mr-2 align-middle">🏨</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=41PIECES%20Sapporo" rel="noopener noreferrer" aria-label="41PIECES SAPPORO까지 길찾기">41PIECES SAPPORO</a></span><button type="button" onclick="copyText(this.dataset.copy, '41PIECES SAPPORO 주소')" data-copy="〒060-0062 北海道札幌市中央区南2条西5丁目29-2" title="41PIECES SAPPORO 주소 복사" aria-label="41PIECES SAPPORO 주소 복사" class="copy-ico" style="margin: -4px 0"></button></div>
             <div class="text-sm font-normal text-white mt-2">주오구 미나미 2조니시</div>
             <div class="mt-2 space-y-1 text-xs font-normal text-slate-300">
               <div class="leading-snug">〒060-0062 北海道札幌市中央区南2条西5丁目29-2</div>
               <div class="leading-snug">☎️ 011-252-7042</div>
             </div>
             <div class="mt-4">
-              <div class="flex items-center justify-between gap-2 text-base font-semibold text-yellow-300 leading-snug"><span><span class="inline-block text-[11px] mr-2 align-middle">🏡</span>미소노 아파트</span><button type="button" onclick="copyText(this.dataset.copy, '미소노 아파트 주소')" data-copy="〒062-0009 北海道札幌市豊平区美園9条7丁目4-17" title="미소노 아파트 주소 복사" aria-label="미소노 아파트 주소 복사" class="copy-ico" style="margin: -4px 0"></button></div>
+              <div class="flex items-center justify-between gap-2 text-base font-semibold text-yellow-300 leading-snug"><span><span class="inline-block text-[11px] mr-2 align-middle">🏡</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%8C%97%E6%B5%B7%E9%81%93%E6%9C%AD%E5%B9%8C%E5%B8%82%E8%B1%8A%E5%B9%B3%E5%8C%BA%E7%BE%8E%E5%9C%929%E6%9D%A17%E4%B8%81%E7%9B%AE4-17" rel="noopener noreferrer" aria-label="미소노 아파트까지 길찾기">미소노 아파트</a></span><button type="button" onclick="copyText(this.dataset.copy, '미소노 아파트 주소')" data-copy="〒062-0009 北海道札幌市豊平区美園9条7丁目4-17" title="미소노 아파트 주소 복사" aria-label="미소노 아파트 주소 복사" class="copy-ico" style="margin: -4px 0"></button></div>
               <div class="text-sm font-normal text-white mt-2">도요히라구 미소노 9조</div>
               <div class="mt-2 space-y-1 text-xs font-normal text-slate-300">
                 <div class="leading-snug">〒062-0009 北海道札幌市豊平区美園9条7丁目4-17</div>
@@ -302,7 +321,7 @@
                   </div>
                 
                   <div class="step" style="padding: 16px 0 16px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span class="font-normal text-slate-900">스텔라 플레이스 6층</span>&nbsp;<span style="font-size: 0.9em; margin-right: 4px">🍜</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E4%B8%80%E9%A2%A8%E5%A0%82KAY%20%E6%9C%AD%E5%B9%8C%E3%82%B9%E3%83%86%E3%83%A9%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9%E5%BA%97" rel="noopener noreferrer">잇푸도</a></div></div>
+                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span class="font-normal text-slate-900">스텔라 플레이스 6층</span>&nbsp;<span style="font-size: 0.9em; margin-right: 4px">🍜</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E4%B8%80%E9%A2%A8%E5%A0%82KAY%20%E6%9C%AD%E5%B9%8C%E3%82%B9%E3%83%86%E3%83%A9%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9%E5%BA%97" rel="noopener noreferrer">잇푸도</a></div></div>
                       
                       <div class="key-info text-xs text-slate-500 mt-2">식당가 <span class="nb">11:00~23:00</span></div>
                       <div class="text-xs text-slate-500 mt-1" style="display: flex; gap: 4px; word-break: keep-all"><span>🚶</span><span>삿포로역(札幌駅)과 바로 연결<br>(숙소에서는 오도리역 → 지하철 한 정거장)</span></div>
@@ -311,7 +330,7 @@
                   </div>
                 
                   <div class="step" style="padding: 16px 0 16px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span class="font-normal text-slate-900">스텔라 플레이스 2층</span>&nbsp;<span style="font-size: 0.9em; margin-right: 4px">🍨</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=GLACIEL%20%E6%9C%AD%E5%B9%8C%E3%82%B9%E3%83%86%E3%83%A9%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9%E5%BA%97" rel="noopener noreferrer">글라시엘 파르페</a></div></div>
+                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span class="font-normal text-slate-900">스텔라 플레이스 2층</span>&nbsp;<span style="font-size: 0.9em; margin-right: 4px">🍨</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=GLACIEL%20%E6%9C%AD%E5%B9%8C%E3%82%B9%E3%83%86%E3%83%A9%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9%E5%BA%97" rel="noopener noreferrer">글라시엘 파르페</a></div></div>
                       
                       <div class="key-info text-xs text-slate-500 mt-2">쇼핑몰 <span class="nb">10:00~21:00</span></div>
                       <div class="text-xs text-slate-500 mt-1" style="display: flex; gap: 4px; word-break: keep-all"><span>🚶</span><span>잇푸도에서 같은 건물 2층으로</span></div>
@@ -320,7 +339,7 @@
                   </div>
                 
                   <div class="step" style="padding: 16px 0 16px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900"><span style="font-size: 0.9em; margin-right: 4px">🏨</span>41PIECES SAPPORO 체크인</div><button type="button" onclick="copyText('41PIECES Sapporo', '장소 이름')" class="copy-ico" title="복사" aria-label="41PIECES SAPPORO 체크인 복사" style="margin: -4px 0"></button></div>
+                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900"><span style="font-size: 0.9em; margin-right: 4px">🏨</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=41PIECES%20Sapporo" rel="noopener noreferrer">41PIECES SAPPORO 체크인</a></div><button type="button" onclick="copyText('41PIECES Sapporo', '장소 이름')" class="copy-ico" title="복사" aria-label="41PIECES SAPPORO 체크인 복사" style="margin: -4px 0"></button></div>
                       <div class="text-sm text-slate-700" style="margin-top: 8px">🚇 <span style="text-decoration: underline; text-underline-offset: 3px">지하철 난보쿠선</span><span style="display: block; height: 6px"></span>삿포로역(札幌駅) →<br>오도리역 (한 정거장, 약 2분) →<br>1번 출구에서 도보 약 6분 (추천)</div><div class="text-sm text-slate-700" style="margin-top: 16px">🚕 <span style="text-decoration: underline; text-underline-offset: 3px">택시</span> →<span style="display: block; height: 6px"></span>약 10분 (짐이 많을 때)</div>
                       
                       
@@ -341,7 +360,7 @@
                 <div role="button" tabindex="0" onclick="selectDinner('1', 'd1_opt1')" onkeydown="if (event.target === this &amp;&amp; (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); this.click(); }" aria-pressed="true" style="padding: 16px 17px" class="w-full text-left rounded-xl border transition-all border-amber-500 bg-amber-50">
                   <div class="flex items-center justify-between" style="gap: 12px">
                     <div>
-                      <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">🍳</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%88%E5%B3%B6%E3%82%82%E3%82%93%E3%81%98%E3%82%83%20%E3%81%8F%E3%81%86%E3%82%84%20%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE" rel="noopener noreferrer">츠키시마 몬자 쿠우야 스스키노</a></div>
+                      <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">🍳</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%9C%88%E5%B3%B6%E3%82%82%E3%82%93%E3%81%98%E3%82%83%20%E3%81%8F%E3%81%86%E3%82%84%20%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE" rel="noopener noreferrer">츠키시마 몬자 쿠우야 스스키노</a></div>
                       <div class="key-info text-[11px] text-slate-500 mt-2"><span class="nb">11:00~24:00</span> · 몬자야끼/오코노미야끼</div>
                       <div class="text-[11px] text-slate-500 mt-1" style="display: flex; gap: 4px; word-break: keep-all"><span>🚶</span><span>도보 약 7분<br>스스키노 교차로 앞<br>COCONO SUSUKINO 4층</span></div>
                     </div>
@@ -357,7 +376,7 @@
                 <div role="button" tabindex="0" onclick="selectDinner('1', 'd1_opt2')" onkeydown="if (event.target === this &amp;&amp; (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); this.click(); }" aria-pressed="false" style="padding: 16px 17px" class="w-full text-left rounded-xl border transition-all border-slate-200 bg-white hover:border-amber-300">
                   <div class="flex items-center justify-between" style="gap: 12px">
                     <div>
-                      <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">🥩</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%89%84%E6%9D%BF%E3%83%8F%E3%83%B3%E3%83%90%E3%83%BC%E3%82%B0%20%E3%82%88%E3%81%97%E3%81%A0%E3%82%84%20%E6%9C%AD%E5%B9%8C" rel="noopener noreferrer">철판 함바그 요시다야</a></div>
+                      <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">🥩</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%89%84%E6%9D%BF%E3%83%8F%E3%83%B3%E3%83%90%E3%83%BC%E3%82%B0%20%E3%82%88%E3%81%97%E3%81%A0%E3%82%84%20%E6%9C%AD%E5%B9%8C" rel="noopener noreferrer">철판 함바그 요시다야</a></div>
                       <div class="key-info text-[11px] text-slate-500 mt-2">직접 구워 먹는 함바그 · <span class="nb">11:00~22:30</span></div>
                       <div class="text-[11px] text-slate-500 mt-1" style="display: flex; gap: 4px; word-break: keep-all"><span>🚶</span><span>도보 약 2분<br>다누키코지 상점가 5초메 건너편<br>건물 1층</span></div>
                     </div>
@@ -402,7 +421,7 @@
                 <div role="button" tabindex="0" onclick="selectDinner('2b', 'b2_opt1')" onkeydown="if (event.target === this &amp;&amp; (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); this.click(); }" aria-pressed="true" style="padding: 16px 17px" class="w-full text-left rounded-xl border transition-all border-amber-500 bg-amber-50">
                   <div class="flex items-center justify-between" style="gap: 12px">
                     <div>
-                      <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">☕</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=BARISTART%20COFFEE%20UNDER%20CONSTRUCTION%20%E6%9C%AD%E5%B9%8C" rel="noopener noreferrer">바리스타트 커피</a></div>
+                      <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">☕</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=BARISTART%20COFFEE%20UNDER%20CONSTRUCTION%20%E6%9C%AD%E5%B9%8C" rel="noopener noreferrer">바리스타트 커피</a></div>
                       <div class="key-info text-[11px] text-slate-500 mt-2">건물 2층 · 라떼가 맛있음<br><span class="nb">10:00~18:00</span></div>
                       <div class="text-[11px] text-slate-500 mt-1" style="display: flex; gap: 4px; word-break: keep-all"><span>🚶</span><span>도보 약 2분<br>다누키코지 상점가 5초메 건너편</span></div>
                     </div>
@@ -418,7 +437,7 @@
                 <div role="button" tabindex="0" onclick="selectDinner('2b', 'b2_opt2')" onkeydown="if (event.target === this &amp;&amp; (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); this.click(); }" aria-pressed="false" style="padding: 16px 17px" class="w-full text-left rounded-xl border transition-all border-slate-200 bg-white hover:border-amber-300">
                   <div class="flex items-center justify-between" style="gap: 12px">
                     <div>
-                      <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">⭐</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B7%E3%83%8F%E3%83%81%E9%AE%AE%E9%AD%9A%E5%BA%97%20%E7%8B%B8COMICHI%E5%BA%97" rel="noopener noreferrer">시하치 카이센동</a></div>
+                      <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">⭐</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%B7%E3%83%8F%E3%83%81%E9%AE%AE%E9%AD%9A%E5%BA%97%20%E7%8B%B8COMICHI%E5%BA%97" rel="noopener noreferrer">시하치 카이센동</a></div>
                       <div class="key-info text-[11px] text-slate-500 mt-2">해산물 덮밥<br><span class="nb">10:00~23:00</span> (주문 마감 <span class="nb">22:00</span>)</div>
                       <div class="text-[11px] text-slate-500 mt-1" style="display: flex; gap: 4px; word-break: keep-all"><span>🚶</span><span>도보 약 7분<br>다누키코지 상점가를 따라<br>동쪽 2초메, COMICHI 건물 안</span></div>
                     </div>
@@ -435,34 +454,7 @@
                   </div>
                 
                   <div class="step" style="padding: 16px 0 16px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E8%B5%A4%E3%82%8C%E3%82%93%E3%81%8C%E3%83%86%E3%83%A9%E3%82%B9%20%E6%9C%AD%E5%B9%8C" rel="noopener noreferrer">아카렌가 테라스 (쇼핑몰)</a></div></div>
-                      
-                      
-                      
-                      
-                      
-                  </div>
-                
-                  <div class="step" style="padding: 16px 0 16px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%AD%E5%B9%8C%E4%B8%89%E8%B6%8A" rel="noopener noreferrer">삿포로 미츠코시 백화점</a></div></div>
-                      
-                      
-                      
-                      
-                      
-                  </div>
-                
-                  <div class="step" style="padding: 16px 0 16px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%AD%E5%B9%8CPARCO" rel="noopener noreferrer">삿포로 파르코</a></div></div>
-                      
-                      
-                      
-                      
-                      
-                  </div>
-                
-                  <div class="step" style="padding: 16px 0 16px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B5%E3%83%84%E3%83%89%E3%83%A9%20%E7%8B%B8%E5%B0%8F%E8%B7%AF5%E4%B8%81%E7%9B%AE%E5%BA%97" rel="noopener noreferrer">사츠도라 다누키코지5쵸메점 (드럭스토어)</a></div></div>
+                      <button type="button" class="shop-btn" onclick="setDayFilter('shop')"><span>🛍️ 쇼핑</span><span aria-hidden="true">↓</span></button>
                       
                       
                       
@@ -483,7 +475,7 @@
                 <div role="button" tabindex="0" onclick="selectDinner('2', 'd2_opt1')" onkeydown="if (event.target === this &amp;&amp; (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); this.click(); }" aria-pressed="true" style="padding: 16px 17px" class="w-full text-left rounded-xl border transition-all border-amber-500 bg-amber-50">
                   <div class="flex items-center justify-between" style="gap: 12px">
                     <div>
-                      <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">🍕</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=SAVOY%20EZO%20%E6%9C%AD%E5%B9%8C" rel="noopener noreferrer">SAVOY EZO</a></div>
+                      <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">🍕</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=SAVOY%20EZO%20%E6%9C%AD%E5%B9%8C" rel="noopener noreferrer">SAVOY EZO</a></div>
                       <div class="key-info text-[11px] text-slate-500 mt-2"><span class="nb">11:30~14:30</span> / <span class="nb">17:30~22:00</span></div>
                       <div class="text-[11px] text-slate-500 mt-1" style="display: flex; gap: 4px; word-break: keep-all"><span>🚶</span><span>도보 약 16분<br>오도리공원을 지나 북3조 서2초메<br>건물 지하 1층</span></div>
                     </div>
@@ -499,7 +491,7 @@
                 <div role="button" tabindex="0" onclick="selectDinner('2', 'd2_opt2')" onkeydown="if (event.target === this &amp;&amp; (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); this.click(); }" aria-pressed="false" style="padding: 16px 17px" class="w-full text-left rounded-xl border transition-all border-slate-200 bg-white hover:border-amber-300">
                   <div class="flex items-center justify-between" style="gap: 12px">
                     <div>
-                      <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">🍛</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B9%E3%83%BC%E3%83%97%E3%82%AB%E3%83%AC%E3%83%BCGARAKU%20%E6%9C%AD%E5%B9%8C%E6%9C%AC%E5%BA%97" rel="noopener noreferrer">스프카레 가라쿠 삿포로 본점</a></div>
+                      <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">🍛</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%B9%E3%83%BC%E3%83%97%E3%82%AB%E3%83%AC%E3%83%BCGARAKU%20%E6%9C%AD%E5%B9%8C%E6%9C%AC%E5%BA%97" rel="noopener noreferrer">스프카레 가라쿠 삿포로 본점</a></div>
                       <div class="key-info text-[11px] text-slate-500 mt-2">삿포로 대표 수프카레<br><span class="nb">17:00~21:00</span> (주문 마감 <span class="nb">20:30</span>)</div>
                       <div class="text-[11px] text-slate-500 mt-1" style="display: flex; gap: 4px; word-break: keep-all"><span>🚶</span><span>도보 약 12분<br>다누키코지 동쪽 끝에서 강 건너<br>남3조 동2초메, 지하 1층</span></div>
                     </div>
@@ -515,7 +507,7 @@
                 <div role="button" tabindex="0" onclick="selectDinner('2', 'd2_opt3')" onkeydown="if (event.target === this &amp;&amp; (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); this.click(); }" aria-pressed="false" style="padding: 16px 17px" class="w-full text-left rounded-xl border transition-all border-slate-200 bg-white hover:border-amber-300">
                   <div class="flex items-center justify-between" style="gap: 12px">
                     <div>
-                      <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">🍛</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%AD%E5%B9%8C%E3%82%B9%E3%83%BC%E3%83%97%E3%82%AB%E3%83%AC%E3%83%BCBAR%20%E6%9A%96%20%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE%E5%BA%97" rel="noopener noreferrer">삿포로 수프카레 바 단</a></div>
+                      <div class="font-bold text-sm text-[#4992ff]" style="word-break: keep-all"><span style="font-size: 0.9em; margin-right: 4px">🍛</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%9C%AD%E5%B9%8C%E3%82%B9%E3%83%BC%E3%83%97%E3%82%AB%E3%83%AC%E3%83%BCBAR%20%E6%9A%96%20%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE%E5%BA%97" rel="noopener noreferrer">삿포로 수프카레 바 단</a></div>
                       <div class="key-info text-[11px] text-slate-500 mt-2">수프카레<br><span class="nb">17:00~23:00</span> (주문 마감 <span class="nb">22:30</span>)</div>
                       <div class="text-[11px] text-slate-500 mt-1" style="display: flex; gap: 4px; word-break: keep-all"><span>🚶</span><span>도보 약 10분<br>스스키노역을 지나 남쪽으로<br>남6조 서4초메, 건물 2층</span></div>
                     </div>
@@ -532,7 +524,7 @@
                   </div>
                 
                   <div class="step" style="padding: 16px 0 16px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🍨</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%91%E3%83%95%E3%82%A7%E3%80%81%E7%8F%88%E7%90%B2%E3%80%81%E9%85%92%E3%80%81%E4%BD%90%E8%97%A4%20%E6%9C%AC%E5%BA%97" rel="noopener noreferrer">파르페 커피 술 사토</a></div></div>
+                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🍨</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%91%E3%83%95%E3%82%A7%E3%80%81%E7%8F%88%E7%90%B2%E3%80%81%E9%85%92%E3%80%81%E4%BD%90%E8%97%A4%20%E6%9C%AC%E5%BA%97" rel="noopener noreferrer">파르페 커피 술 사토</a></div></div>
                       
                       <div class="key-info text-xs text-slate-500 mt-2"><span class="nb">13:00~25:00</span> (금요일)</div>
                       <div class="text-xs text-slate-500 mt-1" style="display: flex; gap: 4px; word-break: keep-all"><span>🚶</span><span>도보 약 8분<br>오도리역 36번 출구 바로 앞 (남1조 서2초메)</span></div>
@@ -541,7 +533,7 @@
                   </div>
                 
                   <div class="step" style="padding: 16px 0 16px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900"><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%82%E3%81%84%E3%82%8F%E5%B1%B1%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4%20%E5%B1%B1%E9%BA%93%E9%A7%85" rel="noopener noreferrer">모이와 산 야경</a></div></div>
+                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%82%E3%81%84%E3%82%8F%E5%B1%B1%E3%83%AD%E3%83%BC%E3%83%97%E3%82%A6%E3%82%A7%E3%82%A4%20%E5%B1%B1%E9%BA%93%E9%A7%85" rel="noopener noreferrer">모이와 산 야경</a></div></div>
                       <div class="text-sm text-slate-700" style="margin-top: 8px">🚊 <span style="text-decoration: underline; text-underline-offset: 3px">노면전차</span> (市電)<span style="display: block; height: 6px"></span>로프웨이 산로쿠역(山麓駅) 도착</div><div class="text-sm text-slate-700" style="margin-top: 16px"><span class="font-semibold text-slate-900">🎫 티켓 구매</span><span style="display: block; height: 6px"></span>산로쿠역 엘리베이터로 4층 매표소<br>로프웨이 + 미니 케이블카 왕복권<br>어른 2,100엔 · 초등학생 이하 1,050엔<br>우리 가족 4명 7,350엔 (중2는 어른 요금)<br>신용카드, 전자결제 가능</div><div class="text-sm text-slate-700" style="margin-top: 16px"><span class="font-semibold text-slate-900">🚠 올라가기</span><span style="display: block; height: 6px"></span>로프웨이 약 5분 →<br>중턱역에서 미니 케이블카로 갈아타기 →<br>정상 전망대</div><div class="text-sm text-slate-700" style="margin-top: 16px"><span class="font-semibold text-slate-900">🕐 영업시간 (12~3월)</span><span style="display: block; height: 6px"></span><span class="nb">11:00~22:00</span> (15분 간격)<br>올라가는 막차 <span class="nb">21:30</span><br>티켓은 <span class="nb">21:25</span>까지</div><div class="text-sm text-slate-700" style="margin-top: 16px"><span class="font-semibold text-slate-900">💡 알아두기</span><span style="display: block; height: 6px"></span>왕복 1시간 정도, 붐비면 2시간 이상<br>날씨가 나쁘면 운행을 쉬니 출발 전 확인</div>
                       
                       
@@ -553,7 +545,7 @@
                   </div>
                 
                   <div class="step" style="padding: 16px 0 0px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900">41PIECES 숙소로 돌아가기</div><button type="button" onclick="copyText('41PIECES Sapporo', '장소 이름')" class="copy-ico" title="복사" aria-label="41PIECES 숙소로 돌아가기 복사" style="margin: -4px 0"></button></div>
+                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900"><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=41PIECES%20Sapporo" rel="noopener noreferrer">41PIECES 숙소로 돌아가기</a></div><button type="button" onclick="copyText('41PIECES Sapporo', '장소 이름')" class="copy-ico" title="복사" aria-label="41PIECES 숙소로 돌아가기 복사" style="margin: -4px 0"></button></div>
                       <div class="text-sm text-slate-700" style="margin-top: 8px">🚕 <span style="text-decoration: underline; text-underline-offset: 3px">택시</span> →<span style="display: block; height: 6px"></span>숙소까지 약 15~20분<br>4명 약 2,000엔 (예상 요금)</div><div class="text-sm text-slate-700" style="margin-top: 16px"><span class="font-semibold text-slate-900">🚕 타는 곳</span><span style="display: block; height: 6px"></span>로프웨이에서 내려 산로쿠역(山麓駅) 건물 앞<br>(승강장 표시는 현장 확인)</div><div class="text-sm text-slate-700" style="margin-top: 16px"><span class="font-semibold text-slate-900">📱 앞에 차가 없으면</span><span style="display: block; height: 6px"></span>GO 앱으로 もいわ山ロープウェイ 山麓駅 에 부르거나<br>역 직원에게 부탁하기<br>"タクシーを呼んでください"</div>
                       
                       
@@ -578,7 +570,7 @@
               <div>
                 
                   <div class="step" style="padding: 0px 0 16px;">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🍜</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%AD%E5%B9%8C%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E5%8E%9F%E3%82%9D%E3%81%9D%E3%81%AE2" rel="noopener noreferrer">삿포로라멘 겐텐 소노2</a></div></div>
+                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🍜</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%9C%AD%E5%B9%8C%E3%83%A9%E3%83%BC%E3%83%A1%E3%83%B3%E5%8E%9F%E3%82%9D%E3%81%9D%E3%81%AE2" rel="noopener noreferrer">삿포로라멘 겐텐 소노2</a></div></div>
                       
                       <div class="key-info text-xs text-slate-500 mt-2"><span class="nb">07:30~15:00</span> / <span class="nb">17:00~22:00</span></div>
                       <div class="text-xs text-slate-500 mt-1" style="display: flex; gap: 4px; word-break: keep-all"><span>🚶</span><span>도보 약 5분<br>다누키코지 상점가 동쪽 3초메<br>니조코마치 건물</span></div>
@@ -599,7 +591,7 @@
                   </div>
                 
                   <div class="step" style="padding: 16px 0 16px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900"><span style="font-size: 0.9em; margin-right: 4px">🏡</span>미소노 숙소 체크인</div><button type="button" onclick="copyText('〒062-0009 北海道札幌市豊平区美園9条7丁目4-17', '주소')" class="copy-ico" title="복사" aria-label="미소노 숙소 체크인 복사" style="margin: -4px 0"></button></div>
+                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900"><span style="font-size: 0.9em; margin-right: 4px">🏡</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E5%8C%97%E6%B5%B7%E9%81%93%E6%9C%AD%E5%B9%8C%E5%B8%82%E8%B1%8A%E5%B9%B3%E5%8C%BA%E7%BE%8E%E5%9C%929%E6%9D%A17%E4%B8%81%E7%9B%AE4-17" rel="noopener noreferrer">미소노 숙소 체크인</a></div><button type="button" onclick="copyText('〒062-0009 北海道札幌市豊平区美園9条7丁目4-17', '주소')" class="copy-ico" title="복사" aria-label="미소노 숙소 체크인 복사" style="margin: -4px 0"></button></div>
                       
                       
                       
@@ -608,7 +600,7 @@
                   </div>
                 
                   <div class="step" style="padding: 16px 0 0px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🍜</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%BA%BA%E5%B1%8B%20%E5%BD%A9%E6%9C%AA" rel="noopener noreferrer">멘야 사이미</a></div></div>
+                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🍜</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%BA%BA%E5%B1%8B%20%E5%BD%A9%E6%9C%AA" rel="noopener noreferrer">멘야 사이미</a></div></div>
                       
                       <div class="key-info text-xs text-slate-500 mt-2">저녁 <span class="nb">17:00~19:30</span> · 미소라멘</div>
                       <div class="text-xs text-slate-500 mt-1" style="display: flex; gap: 4px; word-break: keep-all"><span>🚶</span><span>숙소에서 도보 약 5분<br>미소노역 1번 출구에서 4분</span></div>
@@ -636,7 +628,7 @@
               <div>
                 
                   <div class="step" style="padding: 0px 0 16px;">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🥐</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%26PAN%20MARKET%20and%20BAKERY" rel="noopener noreferrer">&amp;PAN MARKET and BAKERY</a></div></div>
+                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🥐</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%26PAN%20MARKET%20and%20BAKERY" rel="noopener noreferrer">&amp;PAN MARKET and BAKERY</a></div></div>
                       
                       <div class="key-info text-xs text-slate-500 mt-2">아침 메뉴 <span class="nb">9:00~11:00</span> (주문 마감 <span class="nb">10:50</span>)<br>빵은 <span class="nb">10:00</span>부터</div>
                       <div class="text-xs text-slate-500 mt-1" style="display: flex; gap: 4px; word-break: keep-all"><span>🚶</span><span>숙소에서 도보 약 10분<br>츠키사무니시 4조 5초메, 건물 1층</span></div>
@@ -647,17 +639,8 @@
                       
                   </div>
                 
-                  <div class="step" style="padding: 16px 0 16px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-normal text-slate-900">일정 미정</div></div>
-                      
-                      
-                      
-                      
-                      
-                  </div>
-                
                   <div class="step" style="padding: 16px 0 0px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-normal text-slate-900">편의점 식사</div></div>
+                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900"><span style="font-size: 0.9em; margin-right: 4px">🛷</span>숙소에서 눈썰매 &amp; 편의점 저녁</div></div>
                       
                       
                       
@@ -682,7 +665,7 @@
               <div>
                 
                   <div class="step" style="padding: 0px 0 16px;">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🍰</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=L%E2%80%99arlequin%20by%20CAPSULE%20MONSTER%20%E6%9C%AD%E5%B9%8C" rel="noopener noreferrer">L’arlequin by CAPSULE MONSTER</a></div></div>
+                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🍰</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=L%E2%80%99arlequin%20by%20CAPSULE%20MONSTER%20%E6%9C%AD%E5%B9%8C" rel="noopener noreferrer">L’arlequin by CAPSULE MONSTER</a></div></div>
                       
                       <div class="key-info text-xs text-slate-500 mt-2"><span class="nb">11:00~19:00</span> (주문 마감 <span class="nb">18:00</span>)<br>목·금 휴무</div>
                       <div class="text-xs text-slate-500 mt-1" style="display: flex; gap: 4px; word-break: keep-all"><span>🚶</span><span>미소노 숙소에서 도보 약 8분</span></div>
@@ -694,10 +677,10 @@
                   </div>
                 
                   <div class="step" style="padding: 16px 0 0px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900"><span style="font-size: 0.9em; margin-right: 4px">🛷</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9C%88%E5%AF%92%E5%85%AC%E5%9C%92" rel="noopener noreferrer">츠키사무 공원 눈썰매</a></div></div>
+                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-slate-900"><span style="font-size: 0.9em; margin-right: 4px">🛷</span>숙소에서 눈썰매 &amp; 편의점 저녁</div></div>
                       
-                      <div class="route-info text-xs text-slate-500 mt-2">무료 · 썰매 대여 약 200엔<br>휴게소(파크라이프센터) <span class="nb">9:00~17:00</span></div>
-                      <div class="text-xs text-slate-500 mt-1" style="display: flex; gap: 4px; word-break: keep-all"><span>🚶</span><span>미소노 숙소에서 도보 약 5~10분</span></div>
+                      
+                      
                       
                       
                   </div>
@@ -728,7 +711,7 @@
                   </div>
                 
                   <div class="step" style="padding: 16px 0 16px; border-top: 1px solid rgba(0, 0, 0, 0.05)">
-                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🐷</span><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E6%AA%8D%20%E6%9C%AD%E5%B9%8C%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE%E5%BA%97" rel="noopener noreferrer">돈카츠 아오키 스스키노점</a></div></div>
+                      <div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] font-bold text-[#4992ff]"><span style="font-size: 0.9em; margin-right: 4px">🐷</span><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%81%A8%E3%82%93%E3%81%8B%E3%81%A4%E6%AA%8D%20%E6%9C%AD%E5%B9%8C%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE%E5%BA%97" rel="noopener noreferrer">돈카츠 아오키 스스키노점</a></div></div>
                       
                       <div class="key-info text-xs text-slate-500 mt-2">점심 <span class="nb">11:00~15:00</span> · 두툼한 돈가스</div>
                       <div class="text-xs text-slate-500 mt-1" style="display: flex; gap: 4px; word-break: keep-all"><span>🚶</span><span>미소노 숙소에서 지하철로 약 25분</span></div>
@@ -760,7 +743,7 @@
     <section id="iceSection" class="glass-card rounded-2xl border border-slate-200 p-5 sm:p-6">
       <h2 class="text-xl font-bold text-slate-900 mb-4">아이스크림</h2>
       <div class="ice-row">
-        <div class="ice-head"><span>🍦 <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B8%E3%82%A7%E3%83%A9%E3%83%86%E3%83%AA%E3%82%A2%20Rimo%20%E6%9C%AD%E5%B9%8C%E5%BA%97" rel="noopener noreferrer">젤라테리아 리모</a></span></div>
+        <div class="ice-head"><span>🍦 <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%B8%E3%82%A7%E3%83%A9%E3%83%86%E3%83%AA%E3%82%A2%20Rimo%20%E6%9C%AD%E5%B9%8C%E5%BA%97" rel="noopener noreferrer">젤라테리아 리모</a></span></div>
         <div class="ice-info">세계대회 2관왕 젤라토, 피스타치오가 인기<br><span class="nb">12:00~22:00</span> (계절에 따라 변동)</div>
         <div class="ice-walk"><span>📍</span><span>노르베사(nORBESA) 1층</span></div>
         <div class="ice-walk ice-hotel"><span>🏨</span><span><button type="button" class="ice-link" onclick="goToPlace(1, '41PIECES SAPPORO 체크인')">41PIECES</button>에서 약 200m, 3분</span></div>
@@ -768,116 +751,138 @@
         <a class="ice-out" href="https://www.instagram.com/reel/DfUi9pBzuTK/" target="_blank" rel="noopener noreferrer">📱 <span>인스타 영상 보기</span></a>
       </div>
       <div class="ice-row">
-        <div class="ice-head"><span>🍦 <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=ONIYANMA%20COFFEE%20%26%20BEER%20%E6%9C%AD%E5%B9%8C" rel="noopener noreferrer">오니얀마 커피 오도리점</a></span></div>
+        <div class="ice-head"><span>🍦 <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=ONIYANMA%20COFFEE%20%26%20BEER%20%E6%9C%AD%E5%B9%8C" rel="noopener noreferrer">오니얀마 커피 오도리점</a></span></div>
         <div class="ice-info">커피 향 진한 에스프레소 소프트크림<br>월~토 <span class="nb">08:00~19:00</span> (주문 마감 <span class="nb">18:30</span>)<br>일·공휴일 <span class="nb">08:00~18:00</span> (주문 마감 <span class="nb">17:30</span>)</div>
-        <div class="ice-walk"><span>📍</span><span>오도리역 1번 출구에서 3분, 1층<br><button type="button" class="ice-link" onclick="goToPlace(2, '미츠코시')">삿포로 미츠코시</button> 4층에도 지점이 있음</span></div>
+        <div class="ice-walk"><span>📍</span><span>오도리역 1번 출구에서 3분, 1층<br><button type="button" class="ice-link" onclick="goToPlace('shop', '미츠코시')">삿포로 미츠코시</button> 4층에도 지점이 있음</span></div>
         <div class="ice-walk ice-hotel"><span>🏨</span><span><button type="button" class="ice-link" onclick="goToPlace(1, '41PIECES SAPPORO 체크인')">41PIECES</button>에서 약 250m, 4분</span></div>
-        <div class="ice-walk ice-near"><span>🚶</span><span><span><button type="button" class="ice-link" onclick="goToPlace(1, '요시다야')">요시다야</button>·<button type="button" class="ice-link" onclick="goToPlace(2, '바리스타트')">바리스타트</button>에서 약 400m, 6분</span><span><button type="button" class="ice-link" onclick="goToPlace(2, '미츠코시')">미츠코시</button>·<button type="button" class="ice-link" onclick="goToPlace(2, '파르코')">파르코</button>에서 약 500m, 7분</span></span></div>
+        <div class="ice-walk ice-near"><span>🚶</span><span><span><button type="button" class="ice-link" onclick="goToPlace(1, '요시다야')">요시다야</button>·<button type="button" class="ice-link" onclick="goToPlace(2, '바리스타트')">바리스타트</button>에서 약 400m, 6분</span><span><button type="button" class="ice-link" onclick="goToPlace('shop', '미츠코시')">미츠코시</button>·<button type="button" class="ice-link" onclick="goToPlace('shop', '파르코')">파르코</button>에서 약 500m, 7분</span></span></div>
       </div>
       <div class="ice-row">
-        <div class="ice-head"><span>🍦 <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=ANTICA%20GELATERIA%20SAPPORO" rel="noopener noreferrer">안티카 젤라테리아</a></span></div>
+        <div class="ice-head"><span>🍦 <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=ANTICA%20GELATERIA%20SAPPORO" rel="noopener noreferrer">안티카 젤라테리아</a></span></div>
         <div class="ice-info">도쿄 유명 젤라토집의 삿포로 1호점<br><span class="nb">11:00~24:00</span></div>
         <div class="ice-walk"><span>📍</span><span>COCONO SUSUKINO 4층</span></div>
         <div class="ice-walk ice-hotel"><span>🏨</span><span><button type="button" class="ice-link" onclick="goToPlace(1, '41PIECES SAPPORO 체크인')">41PIECES</button>에서 약 400m, 7분</span></div>
         <div class="ice-walk ice-near"><span>🚶</span><span><span><button type="button" class="ice-link" onclick="goToPlace(1, '츠키시마 몬자 쿠우야')">츠키시마 몬자 쿠우야</button>와 같은 층</span><span><button type="button" class="ice-link" onclick="goToPlace(1, '요시다야')">요시다야</button>·<button type="button" class="ice-link" onclick="goToPlace(2, '바리스타트')">바리스타트</button>에서 약 250m, 4분</span></span></div>
       </div>
       <div class="ice-row">
-        <div class="ice-head"><span>🍦 <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8D%E3%81%AE%E3%81%A8%E3%82%84%20%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92%E5%BA%97" rel="noopener noreferrer">키노토야 오도리공원점</a></span></div>
+        <div class="ice-head"><span>🍦 <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%81%8D%E3%81%AE%E3%81%A8%E3%82%84%20%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92%E5%BA%97" rel="noopener noreferrer">키노토야 오도리공원점</a></span></div>
         <div class="ice-info">녹진한 우유맛 소프트크림<br><span class="nb">10:00~20:00</span> (주문 마감 <span class="nb">19:30</span>)</div>
         <div class="ice-walk"><span>📍</span><span>오도리역과 바로 연결, 1층<br>공항점이 있음</span></div>
         <div class="ice-walk ice-hotel"><span>🏨</span><span><button type="button" class="ice-link" onclick="goToPlace(1, '41PIECES SAPPORO 체크인')">41PIECES</button>에서 약 550m, 8분</span></div>
-        <div class="ice-walk ice-near"><span>🚶</span><span><span><button type="button" class="ice-link" onclick="goToPlace(2, '미츠코시')">미츠코시</button>·<button type="button" class="ice-link" onclick="goToPlace(2, '파르코')">파르코</button>에서 약 250m, 4분</span><span><button type="button" class="ice-link" onclick="goToPlace(2, '술 사토')">파르페 사토</button>에서 약 300m, 5분</span></span></div>
+        <div class="ice-walk ice-near"><span>🚶</span><span><span><button type="button" class="ice-link" onclick="goToPlace('shop', '미츠코시')">미츠코시</button>·<button type="button" class="ice-link" onclick="goToPlace('shop', '파르코')">파르코</button>에서 약 250m, 4분</span><span><button type="button" class="ice-link" onclick="goToPlace(2, '술 사토')">파르페 사토</button>에서 약 300m, 5분</span></span></div>
       </div>
       <div class="ice-row">
-        <div class="ice-head"><span>🍦 <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E9%9B%AA%E5%8D%B0%E3%83%91%E3%83%BC%E3%83%A9%E3%83%BC%20%E6%9C%AD%E5%B9%8C%E6%9C%AC%E5%BA%97" rel="noopener noreferrer">유키지루시 팔러 본점</a></span></div>
+        <div class="ice-head"><span>🍦 <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%9B%AA%E5%8D%B0%E3%83%91%E3%83%BC%E3%83%A9%E3%83%BC%20%E6%9C%AD%E5%B9%8C%E6%9C%AC%E5%BA%97" rel="noopener noreferrer">유키지루시 팔러 본점</a></span></div>
         <div class="ice-info">진한 아이스크림 “스노 로열”<br><span class="nb">10:00~19:00</span> (주문 마감 <span class="nb">18:30</span>)</div>
         <div class="ice-walk"><span>📍</span><span>삿포로역(札幌駅) 남쪽, 1층</span></div>
         <div class="ice-walk ice-hotel"><span>🏨</span><span><button type="button" class="ice-link" onclick="goToPlace(1, '41PIECES SAPPORO 체크인')">41PIECES</button>에서 약 950m, 14분</span></div>
-        <div class="ice-walk ice-near"><span>🚶</span><span><span><button type="button" class="ice-link" onclick="goToPlace(2, '아카렌가 테라스')">아카렌가 테라스</button>에서 약 200m, 3분</span><span><button type="button" class="ice-link" onclick="goToPlace(2, 'SAVOY EZO')">SAVOY EZO</button>에서 약 250m, 4분</span></span></div>
+        <div class="ice-walk ice-near"><span>🚶</span><span><span><button type="button" class="ice-link" onclick="goToPlace('shop', '아카렌가 테라스')">아카렌가 테라스</button>에서 약 200m, 3분</span><span><button type="button" class="ice-link" onclick="goToPlace(2, 'SAVOY EZO')">SAVOY EZO</button>에서 약 250m, 4분</span></span></div>
       </div>
     </section>
 
     <!-- 쇼핑 목록 -->
     <section id="shopSection" class="glass-card rounded-2xl border border-slate-200 p-5 sm:p-6">
       <h2 class="text-xl font-bold text-slate-900 mb-4">쇼핑</h2>
-      <div class="ice-row">
-        <div class="ice-head"><span>🥛 <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%80%E3%82%A4%E3%82%A4%E3%83%81%20%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE%E5%BA%97" rel="noopener noreferrer">다이이치 스스키노점</a></span></div>
-        <div class="ice-info">삿포로 병우유 맛집 (슈퍼마켓)<br><span class="nb">10:00~21:00</span></div>
-        <div class="ice-walk"><span>📍</span><span>COCONO SUSUKINO 지하 2층<br>스스키노역과 바로 연결</span></div>
-        <div class="ice-walk ice-hotel"><span>🏨</span><span><button type="button" class="ice-link" onclick="goToPlace(1, '41PIECES SAPPORO 체크인')">41PIECES</button>에서 약 400m, 7분</span></div>
-        <div class="ice-walk ice-near"><span>🚶</span><span><span><button type="button" class="ice-link" onclick="goToPlace(1, '츠키시마 몬자 쿠우야')">츠키시마 몬자 쿠우야</button>와 같은 건물</span><span><button type="button" class="ice-link" onclick="goToPlace(1, '요시다야')">요시다야</button>·<button type="button" class="ice-link" onclick="goToPlace(2, '바리스타트')">바리스타트</button>에서 약 250m, 4분</span></span></div>
-        <a class="ice-out" href="https://www.instagram.com/reel/DWtW1TJkp4D/" target="_blank" rel="noopener noreferrer">📱 <span>인스타 영상 보기</span></a>
-      </div>
-      <div class="ice-row">
-        <div class="ice-head"><span>🫙 <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%AB%E3%83%AB%E3%83%87%E3%82%A3%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%20%E6%9C%AD%E5%B9%8C%E3%82%A2%E3%83%94%E3%82%A2%E5%BA%97" rel="noopener noreferrer">칼디 삿포로 아피아점</a></span></div>
-        <div class="ice-info">소스 · 드레싱 · 수입 과자 · 커피<br><span class="nb">10:00~20:00</span></div>
-        <div class="ice-walk"><span>📍</span><span>삿포로역(札幌駅) 지하상가 아피아</span></div>
-        <div class="ice-walk"><span>💡</span><span>소스와 스프레드는 부치는 짐에 넣기<br>고기가 든 제품은 한국 반입 불가</span></div>
-        <div class="ice-walk ice-near"><span>🚶</span><span><span><button type="button" class="ice-link" onclick="goToPlace(1, '잇푸도')">잇푸도</button>·<button type="button" class="ice-link" onclick="goToPlace(1, '글라시엘')">글라시엘</button> 근처 (삿포로역)</span></span></div>
-      </div>
-      <div class="ice-row">
-        <div class="ice-head"><span>🛒 <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%84%A1%E5%8D%B0%E8%89%AF%E5%93%81%20%E6%9C%AD%E5%B9%8C%E3%82%B9%E3%83%86%E3%83%A9%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9" rel="noopener noreferrer">무인양품 스텔라 플레이스점</a></span></div>
-        <div class="ice-info">생활용품 · 옷 · 과자 · 카레<br><span class="nb">10:00~20:00</span></div>
-        <div class="ice-walk"><span>📍</span><span>스텔라 플레이스 이스트 6층<br>삿포로역(札幌駅)과 바로 연결</span></div>
-        <div class="ice-walk ice-near"><span>🚶</span><span><span><button type="button" class="ice-link" onclick="goToPlace(1, '잇푸도')">잇푸도</button>·<button type="button" class="ice-link" onclick="goToPlace(1, '글라시엘')">글라시엘</button>과 같은 쇼핑몰</span></span></div>
-      </div>
-      <div class="ice-row">
-        <div class="ice-head"><span>👕 <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A6%E3%83%8B%E3%82%AF%E3%83%AD%20%E6%9C%AD%E5%B9%8C%E4%B8%89%E8%B6%8A%E5%BA%97" rel="noopener noreferrer">유니클로 삿포로 미츠코시점</a></span></div>
-        <div class="ice-info">히트텍 · 겨울옷 · 아이 옷<br><span class="nb">10:00~20:00</span></div>
-        <div class="ice-walk"><span>📍</span><span><button type="button" class="ice-link" onclick="goToPlace(2, '미츠코시')">삿포로 미츠코시</button> 10층<br>삿포로역(札幌駅) 옆 도큐백화점 7층에도<br>지점이 있음 (GU도 같은 층)</span></div>
-        <div class="ice-walk ice-hotel"><span>🏨</span><span><button type="button" class="ice-link" onclick="goToPlace(1, '41PIECES SAPPORO 체크인')">41PIECES</button>에서 약 400m, 5분</span></div>
-      </div>
       <div class="shop-route">
-        <h3>스스키노 추천 쇼핑 동선</h3>
-        <div>뷰티 → 잡화 → 홋카이도 과자 → 실속 쇼핑</div>
+        <h3><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=41PIECES%20Sapporo&amp;waypoints=%E6%9C%AD%E5%B9%8CPARCO%7C%E6%9C%AD%E5%B9%8C%E4%B8%89%E8%B6%8A%7C%E3%83%A2%E3%83%A6%E3%82%AF%E6%9C%AD%E5%B9%8C%E3%83%AD%E3%83%95%E3%83%88%7CCOCONO%20SUSUKINO%7CMEGA%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E6%9C%AD%E5%B9%8C%E7%8B%B8%E5%B0%8F%E8%B7%AF%E6%9C%AC%E5%BA%97%7C%E3%81%8A%E3%81%BF%E3%82%84%E3%81%92%E3%81%AE%E5%BA%97%20%E3%81%93%E3%81%B6%E3%81%97%E3%82%84%20%E7%8B%B8%E5%B0%8F%E8%B7%AF%7C%E3%82%B5%E3%83%84%E3%83%89%E3%83%A9%20%E7%8B%B8%E5%B0%8F%E8%B7%AF5%E4%B8%81%E7%9B%AE%E5%BA%97&amp;travelmode=walking" rel="noopener noreferrer" aria-label="코스 1. 숙소에서 걸어서 한 바퀴, 구글맵에서 전체 경로 보기"><span>코스 1. 숙소에서 걸어서 한 바퀴</span><span aria-hidden="true">🗺️</span></a></h3>
+        <div>오도리 → 스스키노 → 다누키코지 → 숙소<br>걷는 시간만 모두 약 20분</div>
+        <div class="shop-tipbox"><span class="tip-tag">TIP</span><span>간식 시간까지 3~4시간<br>눈 오는 날은 지하상가 폴타운과<br>다누키코지 아케이드로 이동<br>(길을 건널 때는 지상으로)</span></div>
       </div>
       <div class="ice-row">
-        <div class="ice-head"><span><span class="shop-no">1</span> <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=COCONO%20SUSUKINO" rel="noopener noreferrer">코코노 스스키노</a></span></div>
-        <div class="ice-info">뷰티 · 마트 · 간식<br>쇼핑층 <span class="nb">10:00~21:00</span></div>
-        <div class="ice-walk"><span>📍</span><span>스스키노역과 바로 연결</span></div>
-        <div class="ice-walk"><span>🛍️</span><span>1층 아인즈앤트르페: 스킨케어·색조·헤어케어<br>지하 1층 식품관: 빵·디저트·테이크아웃<br>지하 2층 다이이치: 도시락·음료·간식</span></div>
-        <div class="ice-walk"><span>💡</span><span>냉장식품은 숙소로 돌아가기 직전에</span></div>
-        <div class="ice-walk ice-hotel"><span>🏨</span><span><button type="button" class="ice-link" onclick="goToPlace(1, '41PIECES SAPPORO 체크인')">41PIECES</button>에서 약 400m, 7분</span></div>
+        <div class="ice-head"><span><span class="shop-no">1</span> <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%9C%AD%E5%B9%8CPARCO" rel="noopener noreferrer">삿포로 파르코</a></span></div>
+        <div class="ice-info">쇼핑몰<br><span class="nb">10:00~20:00</span></div>
+        <div class="ice-walk"><span>📍</span><span>오도리, 미츠코시 바로 옆</span></div>
+        <div class="ice-walk ice-hotel"><span>🚶</span><span><button type="button" class="ice-link" onclick="goToPlace(1, '41PIECES SAPPORO 체크인')">41PIECES</button>에서 약 5분</span></div>
       </div>
       <div class="ice-row">
-        <div class="ice-head"><span><span class="shop-no">2</span> <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%A2%E3%83%A6%E3%82%AF%E6%9C%AD%E5%B9%8C%E3%83%AD%E3%83%95%E3%83%88" rel="noopener noreferrer">모유쿠 삿포로 로프트</a></span></div>
+        <div class="ice-head"><span><span class="shop-no">2</span> <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%9C%AD%E5%B9%8C%E4%B8%89%E8%B6%8A" rel="noopener noreferrer">삿포로 미츠코시 백화점</a></span></div>
+        <div class="ice-info">패션 · 지역 식료품<br><span class="nb">10:00~19:00</span></div>
+        <div class="ice-walk ice-hotel"><span>🚶</span><span>파르코 바로 옆</span></div>
+      </div>
+      <div class="ice-row">
+        <div class="ice-head"><span><span class="shop-no">3</span> <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%A6%E3%83%8B%E3%82%AF%E3%83%AD%20%E6%9C%AD%E5%B9%8C%E4%B8%89%E8%B6%8A%E5%BA%97" rel="noopener noreferrer">유니클로 삿포로 미츠코시점</a></span></div>
+        <div class="ice-info">히트텍 · 겨울옷 · 아이 옷<br><span class="nb">10:00~20:00</span></div>
+        <div class="ice-walk"><span>📍</span><span>미츠코시 10층</span></div>
+        <div class="ice-walk ice-hotel"><span>🚶</span><span>미츠코시에서 위층으로</span></div>
+        <div class="shop-tipbox"><span class="tip-tag">TIP</span><span>삿포로역(札幌駅) 옆 도큐백화점 7층에도<br>유니클로와 GU가 있음</span></div>
+        <a class="map-link ice-stop" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%81%8D%E3%81%AE%E3%81%A8%E3%82%84%20%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92%E5%BA%97" rel="noopener noreferrer"><span class="ice-stop-ico" aria-hidden="true">🍦</span><span><b>키노토야 오도리공원점</b><small>미츠코시에서 약 4분</small></span><span class="ice-stop-go" aria-hidden="true">›</span></a>
+      </div>
+      <div class="ice-row">
+        <div class="ice-head"><span><span class="shop-no">4</span> <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%A2%E3%83%A6%E3%82%AF%E6%9C%AD%E5%B9%8C%E3%83%AD%E3%83%95%E3%83%88" rel="noopener noreferrer">모유쿠 삿포로 로프트</a></span></div>
         <div class="ice-info">뷰티 · 문구 · 캐릭터<br><span class="nb">10:00~21:00</span></div>
         <div class="ice-walk"><span>📍</span><span>모유쿠 삿포로 3층</span></div>
         <div class="ice-walk"><span>🛍️</span><span>화장품, 문구, 캐릭터 잡화</span></div>
-        <div class="ice-walk"><span>💡</span><span>실용적인 작은 선물 고르기 좋음</span></div>
-        <div class="ice-walk ice-hotel"><span>🏨</span><span><button type="button" class="ice-link" onclick="goToPlace(1, '41PIECES SAPPORO 체크인')">41PIECES</button>에서 약 350m, 5분</span></div>
+        <div class="ice-walk ice-hotel"><span>🚶</span><span>미츠코시에서 약 2분</span></div>
+        <div class="shop-tipbox"><span class="tip-tag">TIP</span><span>실용적인 작은 선물 고르기 좋음<br>뷰티 위주면 <span class="shop-no">4</span> → <span class="shop-no">5</span> → <span class="shop-no">9</span> 순서로</span></div>
+        <a class="map-link ice-stop food-stop" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%B9%E3%83%BC%E3%83%97%E3%82%AB%E3%83%AC%E3%83%BCGARAKU%20%E6%9C%AD%E5%B9%8C%E6%9C%AC%E5%BA%97" rel="noopener noreferrer"><span class="ice-stop-ico" aria-hidden="true">🍛</span><span><b>스프카레 가라쿠 본점</b><small>2일차 저녁 후보 · 로프트에서 약 8분</small></span><span class="ice-stop-go" aria-hidden="true">›</span></a>
       </div>
       <div class="ice-row">
-        <div class="ice-head"><span><span class="shop-no">3</span> <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8A%E3%81%BF%E3%82%84%E3%81%92%E3%81%AE%E5%BA%97%20%E3%81%93%E3%81%B6%E3%81%97%E3%82%84%20%E7%8B%B8%E5%B0%8F%E8%B7%AF" rel="noopener noreferrer">코부시야</a></span></div>
-        <div class="ice-info">홋카이도 과자 선물<br><span class="nb">09:00~22:00</span></div>
-        <div class="ice-walk"><span>📍</span><span>다누키코지 4초메 서쪽 끝</span></div>
-        <div class="ice-walk"><span>🛍️</span><span>시로이 코이비토, 롯카테이,<br>로이스, 자가포쿠루</span></div>
-        <div class="ice-walk"><span>💡</span><span>지역 대표 과자를 한곳에서 비교</span></div>
-        <div class="ice-walk ice-hotel"><span>🏨</span><span><button type="button" class="ice-link" onclick="goToPlace(1, '41PIECES SAPPORO 체크인')">41PIECES</button>에서 약 250m, 4분</span></div>
+        <div class="ice-head"><span><span class="shop-no">5</span> <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=COCONO%20SUSUKINO" rel="noopener noreferrer">코코노 스스키노</a></span></div>
+        <div class="ice-info">뷰티 · 간식<br>쇼핑층 <span class="nb">10:00~21:00</span></div>
+        <div class="ice-walk"><span>📍</span><span>스스키노역과 바로 연결</span></div>
+        <div class="ice-walk"><span>🛍️</span><span>1층 아인즈앤트르페: 스킨케어·색조·헤어케어<br>지하 1층 식품관: 빵·디저트·테이크아웃</span></div>
+        <div class="ice-walk ice-hotel"><span>🚶</span><span>로프트에서 약 5분</span></div>
+        <a class="map-link ice-stop" href="https://www.google.com/maps/dir/?api=1&amp;destination=ANTICA%20GELATERIA%20SAPPORO" rel="noopener noreferrer"><span class="ice-stop-ico" aria-hidden="true">🍦</span><span><b>안티카 젤라테리아</b><small>코코노 스스키노 4층</small></span><span class="ice-stop-go" aria-hidden="true">›</span></a>
+        <a class="map-link ice-stop food-stop" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%9C%88%E5%B3%B6%E3%82%82%E3%82%93%E3%81%98%E3%82%83%20%E3%81%8F%E3%81%86%E3%82%84%20%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE" rel="noopener noreferrer"><span class="ice-stop-ico" aria-hidden="true">🍳</span><span><b>츠키시마 몬자 쿠우야</b><small>1일차 저녁 후보 · 코코노 4층</small></span><span class="ice-stop-go" aria-hidden="true">›</span></a>
       </div>
       <div class="ice-row">
-        <div class="ice-head"><span><span class="shop-no">4</span> <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B5%E3%83%84%E3%83%89%E3%83%A9%20%E7%8B%B8%E5%B0%8F%E8%B7%AF5%E4%B8%81%E7%9B%AE%E5%BA%97" rel="noopener noreferrer">사츠도라 5초메점</a></span></div>
-        <div class="ice-info">드럭스토어<br><span class="nb">12:00~23:00</span></div>
-        <div class="ice-walk"><span>📍</span><span><button type="button" class="ice-link" onclick="goToPlace(2, '사츠도라')">2일차 일정</button>에 있는 곳</span></div>
-        <div class="ice-walk"><span>🛍️</span><span>뷰티, 생활용품, 상비약</span></div>
-        <div class="ice-walk"><span>💡</span><span>돈키호테와 용량·가격 비교하기</span></div>
-        <div class="ice-walk ice-hotel"><span>🏨</span><span><button type="button" class="ice-link" onclick="goToPlace(1, '41PIECES SAPPORO 체크인')">41PIECES</button>에서 약 200m, 3분</span></div>
+        <div class="ice-head"><span><span class="shop-no">6</span> <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%83%80%E3%82%A4%E3%82%A4%E3%83%81%20%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE%E5%BA%97" rel="noopener noreferrer">다이이치 스스키노점</a></span></div>
+        <div class="ice-info">삿포로 병우유 맛집 (슈퍼마켓)<br><span class="nb">10:00~21:00</span></div>
+        <div class="ice-walk"><span>📍</span><span>코코노 스스키노 지하 2층</span></div>
+        <div class="ice-walk"><span>🛍️</span><span>병우유, 도시락, 음료, 간식</span></div>
+        <div class="ice-walk ice-hotel"><span>🚶</span><span>코코노에서 아래층으로</span></div>
+        <a class="ice-out" href="https://www.instagram.com/reel/DWtW1TJkp4D/" target="_blank" rel="noopener noreferrer">📱 <span>인스타 영상 보기</span></a>
+        <div class="shop-tipbox"><span class="tip-tag">TIP</span><span>냉장식품은 숙소로 돌아가기 직전에</span></div>
+        <a class="map-link ice-stop food-stop" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E6%9C%AD%E5%B9%8C%E3%82%B9%E3%83%BC%E3%83%97%E3%82%AB%E3%83%AC%E3%83%BCBAR%20%E6%9A%96%20%E3%81%99%E3%81%99%E3%81%8D%E3%81%AE%E5%BA%97" rel="noopener noreferrer"><span class="ice-stop-ico" aria-hidden="true">🍛</span><span><b>삿포로 수프카레 바 단</b><small>2일차 저녁 후보 · 코코노에서 약 6분</small></span><span class="ice-stop-go" aria-hidden="true">›</span></a>
       </div>
       <div class="ice-row">
-        <div class="ice-head"><span><span class="shop-no">5</span> <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=MEGA%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E6%9C%AD%E5%B9%8C%E7%8B%B8%E5%B0%8F%E8%B7%AF%E6%9C%AC%E5%BA%97" rel="noopener noreferrer">MEGA 돈키호테</a></span></div>
+        <div class="ice-head"><span><span class="shop-no">7</span> <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=MEGA%E3%83%89%E3%83%B3%E3%83%BB%E3%82%AD%E3%83%9B%E3%83%BC%E3%83%86%20%E6%9C%AD%E5%B9%8C%E7%8B%B8%E5%B0%8F%E8%B7%AF%E6%9C%AC%E5%BA%97" rel="noopener noreferrer">MEGA 돈키호테</a></span></div>
         <div class="ice-info">과자 · 기념품 · 종합 쇼핑<br>24시간 영업</div>
         <div class="ice-walk"><span>📍</span><span>다누키코지 본점 (4초메)</span></div>
         <div class="ice-walk"><span>🛍️</span><span>봉지과자, 생활잡화, 기념품</span></div>
-        <div class="ice-walk"><span>💡</span><span>빠뜨린 것을 마지막에 채우기<br>늦은 밤에도 계산 대기 시간은 넉넉히</span></div>
-        <div class="ice-walk ice-hotel"><span>🏨</span><span><button type="button" class="ice-link" onclick="goToPlace(1, '41PIECES SAPPORO 체크인')">41PIECES</button>에서 약 250m, 4분</span></div>
+        <div class="ice-walk ice-hotel"><span>🚶</span><span>코코노에서 약 2분</span></div>
+        <div class="shop-tipbox"><span class="tip-tag">TIP</span><span>무거운 것과 빠뜨린 것은 여기서 마지막에<br>과자 선물 위주면 <span class="shop-no">7</span> → <span class="shop-no">8</span> 순서로<br>늦은 밤에도 계산 대기 시간은 넉넉히</span></div>
       </div>
       <div class="ice-row">
-        <div class="shop-tip">쇼핑 팁</div>
-        <div class="ice-walk"><span>⏱️</span><span>간식 시간까지 3~4시간</span></div>
-        <div class="ice-walk"><span>💄</span><span>뷰티 위주면 <span class="shop-no">1</span> → <span class="shop-no">2</span> → <span class="shop-no">4</span></span></div>
-        <div class="ice-walk"><span>🍪</span><span>과자 선물 위주면 <span class="shop-no">3</span> → <span class="shop-no">5</span></span></div>
-        <div class="ice-walk"><span>🧳</span><span>무거운 쇼핑은 마지막에</span></div>
-        <div class="ice-walk"><span>❄️</span><span>눈 오는 날은 지하상가 폴타운과<br>다누키코지 아케이드로 이동<br>(길을 건널 때는 지상으로)</span></div>
+        <div class="ice-head"><span><span class="shop-no">8</span> <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%81%8A%E3%81%BF%E3%82%84%E3%81%92%E3%81%AE%E5%BA%97%20%E3%81%93%E3%81%B6%E3%81%97%E3%82%84%20%E7%8B%B8%E5%B0%8F%E8%B7%AF" rel="noopener noreferrer">코부시야</a></span></div>
+        <div class="ice-info">홋카이도 과자 선물<br><span class="nb">09:00~22:00</span></div>
+        <div class="ice-walk"><span>📍</span><span>다누키코지 4초메 서쪽 끝</span></div>
+        <div class="ice-walk"><span>🛍️</span><span>시로이 코이비토, 롯카테이,<br>로이스, 자가포쿠루</span></div>
+        <div class="ice-walk ice-hotel"><span>🚶</span><span>돈키호테에서 약 1분</span></div>
+        <div class="shop-tipbox"><span class="tip-tag">TIP</span><span>지역 대표 과자를 한곳에서 비교</span></div>
+        <a class="map-link ice-stop" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%B8%E3%82%A7%E3%83%A9%E3%83%86%E3%83%AA%E3%82%A2%20Rimo%20%E6%9C%AD%E5%B9%8C%E5%BA%97" rel="noopener noreferrer"><span class="ice-stop-ico" aria-hidden="true">🍦</span><span><b>젤라테리아 리모</b><small>사츠도라 가는 길, 노르베사 1층</small></span><span class="ice-stop-go" aria-hidden="true">›</span></a>
+      </div>
+      <div class="ice-row">
+        <div class="ice-head"><span><span class="shop-no">9</span> <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%B5%E3%83%84%E3%83%89%E3%83%A9%20%E7%8B%B8%E5%B0%8F%E8%B7%AF5%E4%B8%81%E7%9B%AE%E5%BA%97" rel="noopener noreferrer">사츠도라 다누키코지5쵸메점</a></span></div>
+        <div class="ice-info">드럭스토어<br><span class="nb">12:00~23:00</span></div>
+        <div class="ice-walk"><span>🛍️</span><span>뷰티, 생활용품, 상비약</span></div>
+        <div class="ice-walk ice-hotel"><span>🚶</span><span>코부시야에서 약 2분<br>여기서 <button type="button" class="ice-link" onclick="goToPlace(1, '41PIECES SAPPORO 체크인')">41PIECES</button>까지 약 3분</span></div>
+        <div class="shop-tipbox"><span class="tip-tag">TIP</span><span>돈키호테와 용량·가격 비교하기</span></div>
+        <a class="map-link ice-stop food-stop" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%89%84%E6%9D%BF%E3%83%8F%E3%83%B3%E3%83%90%E3%83%BC%E3%82%B0%20%E3%82%88%E3%81%97%E3%81%A0%E3%82%84%20%E6%9C%AD%E5%B9%8C" rel="noopener noreferrer"><span class="ice-stop-ico" aria-hidden="true">🥩</span><span><b>철판 함바그 요시다야</b><small>1일차 저녁 후보 · 사츠도라에서 약 1분</small></span><span class="ice-stop-go" aria-hidden="true">›</span></a>
+      </div>
+      <div class="shop-route">
+        <h3><a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%AB%E3%83%AB%E3%83%87%E3%82%A3%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%20%E6%9C%AD%E5%B9%8C%E3%82%A2%E3%83%94%E3%82%A2%E5%BA%97&amp;waypoints=%E8%B5%A4%E3%82%8C%E3%82%93%E3%81%8C%E3%83%86%E3%83%A9%E3%82%B9%20%E6%9C%AD%E5%B9%8C%7C%E7%84%A1%E5%8D%B0%E8%89%AF%E5%93%81%20%E6%9C%AD%E5%B9%8C%E3%82%B9%E3%83%86%E3%83%A9%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9&amp;travelmode=walking" rel="noopener noreferrer" aria-label="코스 2. 삿포로역 쪽, 구글맵에서 전체 경로 보기"><span>코스 2. 삿포로역 쪽</span><span aria-hidden="true">🗺️</span></a></h3>
+        <div>숙소 → 아카렌가 → 삿포로역(札幌駅) → 숙소<br>돌아올 때는 지하철 한 정거장</div>
+      </div>
+      <div class="ice-row">
+        <div class="ice-head"><span><span class="shop-no">1</span> <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E8%B5%A4%E3%82%8C%E3%82%93%E3%81%8C%E3%83%86%E3%83%A9%E3%82%B9%20%E6%9C%AD%E5%B9%8C" rel="noopener noreferrer">아카렌가 테라스 (쇼핑몰)</a></span></div>
+        <div class="ice-info">식당 · 카페 · 쇼핑<br>가게마다 여는 시간이 다름</div>
+        <div class="ice-walk ice-hotel"><span>🚶</span><span><button type="button" class="ice-link" onclick="goToPlace(1, '41PIECES SAPPORO 체크인')">41PIECES</button>에서 약 12분</span></div>
+        <a class="map-link ice-stop" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E9%9B%AA%E5%8D%B0%E3%83%91%E3%83%BC%E3%83%A9%E3%83%BC%20%E6%9C%AD%E5%B9%8C%E6%9C%AC%E5%BA%97" rel="noopener noreferrer"><span class="ice-stop-ico" aria-hidden="true">🍦</span><span><b>유키지루시 팔러 본점</b><small>아카렌가에서 약 3분</small></span><span class="ice-stop-go" aria-hidden="true">›</span></a>
+        <a class="map-link ice-stop food-stop" href="https://www.google.com/maps/dir/?api=1&amp;destination=SAVOY%20EZO%20%E6%9C%AD%E5%B9%8C" rel="noopener noreferrer"><span class="ice-stop-ico" aria-hidden="true">🍕</span><span><b>SAVOY EZO</b><small>2일차 저녁 후보 · 아카렌가에서 약 3분</small></span><span class="ice-stop-go" aria-hidden="true">›</span></a>
+      </div>
+      <div class="ice-row">
+        <div class="ice-head"><span><span class="shop-no">2</span> <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E7%84%A1%E5%8D%B0%E8%89%AF%E5%93%81%20%E6%9C%AD%E5%B9%8C%E3%82%B9%E3%83%86%E3%83%A9%E3%83%97%E3%83%AC%E3%82%A4%E3%82%B9" rel="noopener noreferrer">무인양품 스텔라 플레이스점</a></span></div>
+        <div class="ice-info">생활용품 · 옷 · 과자 · 카레<br><span class="nb">10:00~20:00</span></div>
+        <div class="ice-walk"><span>📍</span><span>스텔라 플레이스 이스트 6층<br>삿포로역(札幌駅)과 바로 연결</span></div>
+        <div class="ice-walk ice-hotel"><span>🚶</span><span>아카렌가에서 약 9분<br><button type="button" class="ice-link" onclick="goToPlace(1, '잇푸도')">잇푸도</button>·<button type="button" class="ice-link" onclick="goToPlace(1, '글라시엘')">글라시엘</button>과 같은 쇼핑몰</span></div>
+      </div>
+      <div class="ice-row">
+        <div class="ice-head"><span><span class="shop-no">3</span> <a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=%E3%82%AB%E3%83%AB%E3%83%87%E3%82%A3%E3%82%B3%E3%83%BC%E3%83%92%E3%83%BC%E3%83%95%E3%82%A1%E3%83%BC%E3%83%A0%20%E6%9C%AD%E5%B9%8C%E3%82%A2%E3%83%94%E3%82%A2%E5%BA%97" rel="noopener noreferrer">칼디 삿포로 아피아점</a></span></div>
+        <div class="ice-info">소스 · 드레싱 · 수입 과자 · 커피<br><span class="nb">10:00~20:00</span></div>
+        <div class="ice-walk"><span>📍</span><span>삿포로역(札幌駅) 지하상가 아피아</span></div>
+        <div class="ice-walk ice-hotel"><span>🚶</span><span>무인양품에서 약 3분<br>삿포로역(札幌駅) → 오도리역 (약 2분)<br>→ <button type="button" class="ice-link" onclick="goToPlace(1, '41PIECES SAPPORO 체크인')">41PIECES</button></span></div>
+        <div class="shop-tipbox"><span class="tip-tag">TIP</span><span>소스와 스프레드는 부치는 짐에 넣기<br>고기가 든 제품은 한국 반입 불가</span></div>
       </div>
     </section>
 
@@ -1005,7 +1010,7 @@
           { time: '이동', name: '', desc: '', lines: ['JR 쾌속 에어포트 → 삿포로역(札幌駅) 약 35~40분 (추천)', '공항버스 (시내행 리무진) → 삿포로역(札幌駅) 앞 약 70~80분'] },
           { time: '점심', name: '스텔라 플레이스 6층 잇푸도', copy: '一風堂KAY 札幌ステラプレイス店', emoji: '🍜', place: '스텔라 플레이스 6층', isFood: true, desc: '식당가 11:00~23:00', walk: '삿포로역(札幌駅)과 바로 연결<br>(숙소에서는 오도리역 → 지하철 한 정거장)' },
           { time: '디저트', name: '스텔라 플레이스 2층 글라시엘 파르페', copy: 'GLACIEL 札幌ステラプレイス店', emoji: '🍨', place: '스텔라 플레이스 2층', isFood: true, desc: '쇼핑몰 10:00~21:00', walk: '잇푸도에서 같은 건물 2층으로' },
-          { time: '16:00', name: '41PIECES SAPPORO 체크인', emoji: '🏨', copy: '41PIECES Sapporo', strong: true, desc: '', lines: ['지하철 난보쿠선<br>삿포로역(札幌駅) → 오도리역 (한 정거장, 약 2분) → 1번 출구에서 도보 약 6분 (추천)', '택시 → 약 10분 (짐이 많을 때)'] },
+          { time: '16:00', name: '41PIECES SAPPORO 체크인', dir: '41PIECES Sapporo', emoji: '🏨', copy: '41PIECES Sapporo', strong: true, desc: '', lines: ['지하철 난보쿠선<br>삿포로역(札幌駅) → 오도리역 (한 정거장, 약 2분) → 1번 출구에서 도보 약 6분 (추천)', '택시 → 약 10분 (짐이 많을 때)'] },
           { time: '저녁', name: '저녁 식사 (선택)', strong: true, desc: '', isDinner: true }
         ],
         meals: {
@@ -1042,10 +1047,7 @@
         badgeColor: 'bg-sky-100 text-sky-800 border-sky-200',
         steps: [
           { time: '아침', name: '아침 식사 (선택)', strong: true, desc: '', isBreakfast: true },
-          { time: '오전~낮', name: '아카렌가 테라스 (쇼핑몰)', copy: '赤れんがテラス 札幌', desc: '' },
-          { time: '오후', name: '삿포로 미츠코시 백화점', copy: '札幌三越', desc: '' },
-          { time: '오후', name: '삿포로 파르코', copy: '札幌PARCO', desc: '' },
-          { time: '늦은 오후', name: '사츠도라 다누키코지5쵸메점 (드럭스토어)', copy: 'サツドラ 狸小路5丁目店', desc: '' },
+          { time: '낮', name: '쇼핑', shopBtn: true, desc: '' },
           { time: '저녁', name: '저녁 식사 (선택)', strong: true, desc: '', isDinner: true },
           { time: '디저트', name: '파르페 커피 술 사토', copy: 'パフェ、珈琲、酒、佐藤 本店', emoji: '🍨', isFood: true, desc: '13:00~25:00 (금요일)', walk: '도보 약 8분<br>오도리역 36번 출구 바로 앞 (남1조 서2초메)' },
           { time: '야경', name: '모이와 산 야경', copy: 'もいわ山ロープウェイ 山麓駅', strong: true, map: true, desc: '',
@@ -1060,7 +1062,7 @@
               { alt: '모이와 산 정상에서 본 삿포로 야경', src: PHOTOS[30] },
               { alt: '전망대에서 본 시내 불빛', src: PHOTOS[31] },
               { alt: '모이와 산 로프웨이', src: PHOTOS[32] } ] },
-          { time: '밤', name: '41PIECES 숙소로 돌아가기', copy: '41PIECES Sapporo', strong: true, desc: '',
+          { time: '밤', name: '41PIECES 숙소로 돌아가기', dir: '41PIECES Sapporo', copy: '41PIECES Sapporo', strong: true, desc: '',
             lines: [
               '택시 → 숙소까지 약 15~20분<br>4명 약 2,000엔 (예상 요금)',
               '<span class="font-semibold text-slate-900">🚕 타는 곳</span><br>로프웨이에서 내려 산로쿠역(山麓駅) 건물 앞<br>(승강장 표시는 현장 확인)',
@@ -1137,7 +1139,7 @@
               { alt: '가게 옆 포장 코너', src: PHOTOS[36] },
               { alt: '가게 전경', src: PHOTOS[37] } ] },
           { time: '오후', name: '지하철 도호선으로 숙소 이동', copy: '美園駅', strong: true, desc: '오도리역(4정거장) 또는<br>호스이스스키노역(3정거장)에서<br>후쿠즈미(福住) 방면 → 미소노역 3번 출구(엘리베이터) → 숙소까지 도보' },
-          { time: '늦은 오후', name: '미소노 숙소 체크인', emoji: '🏡', strong: true, copy: '〒062-0009 北海道札幌市豊平区美園9条7丁目4-17', desc: '' },
+          { time: '늦은 오후', name: '미소노 숙소 체크인', dir: '北海道札幌市豊平区美園9条7丁目4-17', emoji: '🏡', strong: true, copy: '〒062-0009 北海道札幌市豊平区美園9条7丁目4-17', desc: '' },
           { time: '저녁', name: '멘야 사이미', copy: '麺屋 彩未', emoji: '🍜', isFood: true, desc: '저녁 17:00~19:30 · 미소라멘', walk: '숙소에서 도보 약 5분<br>미소노역 1번 출구에서 4분',
             photoNote: '멘야 사이미 사진',
             photos: [
@@ -1170,8 +1172,7 @@
               { alt: '빵 진열대', src: PHOTOS[43] },
               { alt: '샌드위치 진열장', src: PHOTOS[44] },
               { alt: '가게 전경', src: PHOTOS[45] } ] },
-          { time: '낮', name: '일정 미정', desc: '' },
-          { time: '저녁', name: '편의점 식사', desc: '' }
+          { time: '하루', name: '숙소에서 눈썰매 & 편의점 저녁', emoji: '🛷', strong: true, desc: '' }
         ],
         meals: {
           breakfast: '&PAN MARKET and BAKERY',
@@ -1196,7 +1197,7 @@
               { alt: '프렌치토스트와 아이스크림', src: PHOTOS[46] },
               { alt: '닭고기 샌드위치', src: PHOTOS[47] },
               { alt: '케이크 진열장', src: PHOTOS[48] } ] },
-          { time: '낮', name: '츠키사무 공원 눈썰매', copy: '月寒公園', emoji: '🛷', strong: true, map: true, desc: '무료 · 썰매 대여 약 200엔<br>휴게소(파크라이프센터) 9:00~17:00', walk: '미소노 숙소에서 도보 약 5~10분' }
+          { time: '하루', name: '숙소에서 눈썰매 & 편의점 저녁', emoji: '🛷', strong: true, desc: '' }
         ],
         meals: {
           breakfast: 'L’arlequin by CAPSULE MONSTER',
@@ -1349,11 +1350,11 @@
         ${x.photos.map(ph => `<img src="${ph.src}" alt="${ph.alt}" title="${x.photoNote}" draggable="false" />`).join('')}
       </div>` : '') + (x.bookLink ? `<a href="${x.bookLink}" target="_blank" rel="noopener noreferrer" class="block mt-4 text-xs text-sky-700 underline">📅 ${x.name} 예약하기</a>` : '');
 
-    // 가게 이름을 누르면 구글맵에서 그 가게를 검색 (휴대폰에 앱이 있으면 앱으로 열림)
-    const mapLink = (query, label) => `<a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(query)}" rel="noopener noreferrer">${label}</a>`;
-    // 공항·숙소·역 이동처럼 가게가 아닌 줄은 제외
+    // 가게·숙소 이름을 누르면 구글맵 길찾기 (출발지를 비우면 구글맵이 현재 위치를 씀, 휴대폰에 앱이 있으면 앱으로 열림)
+    const mapLink = (query, label) => `<a class="map-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=${encodeURIComponent(query)}" rel="noopener noreferrer">${label}</a>`;
+    // 공항·역 이동처럼 가게가 아닌 줄은 제외
     const isShop = s => s.copy && (s.isFood || !s.strong || s.map);
-    const stepName = (s, label) => isShop(s) ? mapLink(s.copy, label) : label;
+    const stepName = (s, label) => s.dir ? mapLink(s.dir, label) : isShop(s) ? mapLink(s.copy, label) : label;
 
     // 식당 이름 앞 음식 이모지
     const foodEmoji = x => x.emoji ? `<span style="font-size: 0.9em; margin-right: 4px">${x.emoji}</span>` : '';
@@ -1439,7 +1440,7 @@
               <div>
                 ${d.steps.map((s, i) => `
                   <div class="step" style="padding: ${i ? 16 : 0}px 0 ${i < d.steps.length - 1 ? 16 : 0}px;${!i ? '' : s.name ? ' border-top: 1px solid rgba(0, 0, 0, 0.05)' : ' margin-top: -24px'}">
-                      ${s.name ? `<div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] ${s.isFood ? 'font-bold text-[#4992ff]' : (s.strong || isShop(s) ? 'font-bold' : 'font-normal') + ' text-slate-900'}">${s.place ? `<span class="font-normal text-slate-900">${s.place}</span>&nbsp;${foodEmoji(s)}${stepName(s, s.name.slice(s.place.length).trim())}` : foodEmoji(s) + stepName(s, markTransit(s.name))}</div>${s.copy && !isShop(s) ? `<button type="button" onclick="copyText('${s.copy}', '${s.copy[0] === '〒' ? '주소' : '장소 이름'}')" class="copy-ico" title="복사" aria-label="${s.name} 복사" style="margin: -4px 0"></button>` : ''}</div>` : ''}
+                      ${s.shopBtn ? `<button type="button" class="shop-btn" onclick="setDayFilter('shop')"><span>🛍️ ${s.name}</span><span aria-hidden="true">↓</span></button>` : s.name ? `<div class="flex items-center justify-between" style="gap: 12px"><div class="text-[15px] ${s.isFood ? 'font-bold text-[#4992ff]' : isShop(s) && !s.map ? 'font-bold shop-name' : (s.strong || isShop(s) ? 'font-bold' : 'font-normal') + ' text-slate-900'}">${s.place ? `<span class="font-normal text-slate-900">${s.place}</span>&nbsp;${foodEmoji(s)}${stepName(s, s.name.slice(s.place.length).trim())}` : foodEmoji(s) + stepName(s, markTransit(s.name))}</div>${s.copy && !isShop(s) ? `<button type="button" onclick="copyText('${s.copy}', '${s.copy[0] === '〒' ? '주소' : '장소 이름'}')" class="copy-ico" title="복사" aria-label="${s.name} 복사" style="margin: -4px 0"></button>` : ''}</div>` : ''}
                       ${s.lines ? s.lines.map((l, i) => `<div class="text-sm text-slate-700"${i || s.name ? ` style="margin-top: ${i ? 16 : 8}px"` : ''}>${markTransit(l).replaceAll('→ ', '→<br>').replace('<br>', '<span style="display: block; height: 6px"></span>')}</div>`).join('') : ''}
                       ${s.desc ? `<div class="${s.isFood ? 'key-info ' : 'route-info '}text-xs text-slate-500 mt-2">${markTransit(s.desc).replaceAll('→ ', '→<br>')}</div>` : ''}
                       ${walkLine(s, 'text-xs')}
@@ -1596,9 +1597,9 @@
 
     // 아이스크림 목록의 가게 이름을 누르면 그날 일정의 해당 가게로 이동
     function goToPlace(day, name) {
-      const title = [...document.querySelectorAll(`#day-${day} .dinner-opt .font-bold, #day-${day} .step [class*="text-[15px]"]`)].find(x => x.textContent.includes(name));
+      const title = [...document.querySelectorAll(day === 'shop' ? '#shopSection .ice-head' : `#day-${day} .dinner-opt .font-bold, #day-${day} .step [class*="text-[15px]"]`)].find(x => x.textContent.includes(name));
       if (!title) return;
-      const target = title.closest('.dinner-opt') || title.closest('.step');
+      const target = title.closest('.dinner-opt') || title.closest('.step') || title.closest('.ice-row');
       markChip(String(day));
       scrollToEl(target, false);
       document.querySelectorAll('.place-found').forEach(x => x.classList.remove('place-found'));
